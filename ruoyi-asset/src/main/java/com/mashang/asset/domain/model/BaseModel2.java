@@ -7,7 +7,7 @@ import lombok.Data;
 import java.util.Date;
 
 @Data
-public class BasicModel {
+public class BaseModel2 {
 
     @TableField(fill = FieldFill.INSERT)
     private String createBy;
@@ -17,6 +17,5 @@ public class BasicModel {
     private String updateBy;
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
-    private String remark;
 
 }
