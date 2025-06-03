@@ -3,7 +3,7 @@ package com.mashang.asset.domain.parameter;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiParam;
 import lombok.Data;
-@ApiModel
+@ApiModel("资产供应商新增参数")
 @Data
 public class AssetSupplierAddParameter {
     @ApiParam("供应商名称")

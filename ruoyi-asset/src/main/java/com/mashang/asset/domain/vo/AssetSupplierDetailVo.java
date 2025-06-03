@@ -4,9 +4,11 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiParam;
 import lombok.Data;
 
-@ApiModel
+@ApiModel("资产供应商详情返回参数")
 @Data
 public class AssetSupplierDetailVo {
+    @ApiParam("供应商ID")
+    private Long supplierId;
     @ApiParam("供应商名称")
     private String supplierName;
     @ApiParam("供应商类型")

@@ -59,9 +59,7 @@ public class AssetDetailController extends BaseController {
     @ApiOperation("资产详情报修")
     @PostMapping("/repair/{detailId}")
     public R assetDetailRepair(@PathVariable Long detailId){
-         // 卡住了找不到仓库，数据库表设计的有问题
-        return null;
-
+        return toResult(assetDetailService.assetDetailRepair(detailId));
     }
 
 }

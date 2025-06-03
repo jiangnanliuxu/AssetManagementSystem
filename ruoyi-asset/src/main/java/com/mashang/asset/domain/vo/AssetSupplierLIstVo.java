@@ -7,7 +7,7 @@ import io.swagger.annotations.ApiParam;
 import lombok.Data;
 
 import java.util.Date;
-@ApiModel
+@ApiModel("资产供应商列表返回参数")
 @Data
 public class AssetSupplierLIstVo {
     @ApiParam("供应商ID")

@@ -6,7 +6,7 @@ import io.swagger.annotations.ApiParam;
 import lombok.Data;
 
 import java.util.Date;
-@ApiModel
+@ApiModel("资产详情列表返回参数")
 @Data
 public class AssetDetailListVo {
   @ApiParam("资产详情ID")
@@ -25,4 +25,6 @@ public class AssetDetailListVo {
   private Long assetStatus;
   @ApiParam("领用人")
   private String user;
+  @ApiParam("资产采购ID")
+  private Long assetPurchaseId;
 }

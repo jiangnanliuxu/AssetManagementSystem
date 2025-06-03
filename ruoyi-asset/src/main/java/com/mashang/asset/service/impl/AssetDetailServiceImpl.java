@@ -2,8 +2,10 @@ package com.mashang.asset.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.mashang.asset.domain.entity.AssetDetail;
+import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.entity.AssetRepair;
 import com.mashang.asset.mapper.AssetDetailMapper;
+import com.mashang.asset.mapper.AssetPurchaseMapper;
 import com.mashang.asset.mapper.AssetRepairMapper;
 import com.mashang.asset.service.IAssetDetailService;
 import com.ruoyi.common.utils.DateUtils;
@@ -20,6 +22,9 @@ public class AssetDetailServiceImpl extends ServiceImpl<AssetDetailMapper, Asset
     @Autowired
     private AssetRepairMapper  assetRepairMapper;
 
+    @Autowired
+    private AssetPurchaseMapper assetPurchaseMapper;
+
     @Override
     public int assetDetailRepair(Long detailId) {
         AssetDetail assetDetail = assetDetailMapper.selectById(detailId);
@@ -27,9 +32,10 @@ public class AssetDetailServiceImpl extends ServiceImpl<AssetDetailMapper, Asset
         assetRepair.setAssetId("BZ"+DateUtils.getDate()+ SecurityUtils.getUsername());
         assetRepair.setAssetName(assetDetail.getAssetName());
         assetRepair.setAssetCategory("按人出库");
-        assetRepair.setAssetWarehouse("仓库"); //仓库如何获取
+        assetRepair.setAssetWarehouse
+                (assetPurchaseMapper.selectById(assetDetail.getAssetPurchaseId()).getDefaultRepository());
         assetRepair.setRepairUserId(SecurityUtils.getUserId());
         assetRepair.setRepairUser(SecurityUtils.getUsername());
-
+       return assetRepairMapper.insert(assetRepair);
     }
 }

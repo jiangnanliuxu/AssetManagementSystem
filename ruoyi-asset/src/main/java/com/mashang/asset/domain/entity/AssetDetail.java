@@ -21,4 +21,5 @@ public class AssetDetail  extends BaseModel2 {
   private Long outboundStatus;
   private Long assetStatus;
   private String user;
+  private Long assetPurchaseId;
 }

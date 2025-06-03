@@ -4,7 +4,7 @@ import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiParam;
 import lombok.Data;
 
-@ApiModel
+@ApiModel("资产供应商修改参数")
 @Data
 public class AssetSupplierUpdateParameter {
     @ApiParam("供应商名称")
