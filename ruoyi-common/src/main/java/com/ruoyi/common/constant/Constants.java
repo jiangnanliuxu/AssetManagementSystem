@@ -123,6 +123,18 @@ public class Constants
      * 机器名称
      */
     public static final String SYSTEM_USERNAME = "A000";
+    /**
+     * 商品已经出库
+     */
+    public static final Long ASSET_OUTBOUND_YES = 1L;
+    /**
+     * 商品未出库
+     */
+    public static final Long ASSET_OUTBOUND_NO = 0L;
+    /**
+     * 资产供应商已经绑定产品，需先删除产品
+     */
+    public static final String WARNING_SUPPLIER_DELETE = "资产供应商已经绑定产品，需先删除产品";
 
     /**
      * 用户头像

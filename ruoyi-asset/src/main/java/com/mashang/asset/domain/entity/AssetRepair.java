@@ -1,24 +1,22 @@
 package com.mashang.asset.domain.entity;
 
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.mashang.asset.domain.model.BaseModel2;
 import lombok.Data;
 
-import java.util.Date;
 
 @Data
-public class AssetRepair {
-
+public class AssetRepair  extends BaseModel2 {
+  @TableId(type = IdType.AUTO)
   private Long repairId;
-  private Long assetId;
+  private String assetId;
   private String assetName;
   private String assetCategory;
   private String assetWarehouse;
   private Long repairUserId;
   private String repairUser;
-  private Date createTime;
-  private String createBy;
-  private Date updateTime;
-  private String updateBy;
 
 
 }

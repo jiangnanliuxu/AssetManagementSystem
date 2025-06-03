@@ -2,13 +2,14 @@ package com.mashang.asset.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.mashang.asset.domain.entity.AssetCategory;
 import com.mashang.asset.domain.entity.AssetSupplier;
 import com.mashang.asset.domain.parameter.AssetSupplierAddParameter;
 import com.mashang.asset.domain.parameter.AssetSupplierLIstParameter;
 import com.mashang.asset.domain.parameter.AssetSupplierUpdateParameter;
-import com.mashang.asset.domain.vo.AssetSupplierDetailVo;
 import com.mashang.asset.domain.vo.AssetSupplierLIstVo;
 import com.mashang.asset.mapping.AssetSupplierMapping;
+import com.mashang.asset.service.IAssetCategoryService;
 import com.mashang.asset.service.IAssetSupplierService;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.R;
@@ -23,6 +24,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import static com.ruoyi.common.constant.Constants.WARNING_SUPPLIER_DELETE;
+
 @Api(tags = "资产供应商")
 @RestController
 @RequestMapping("/supplier")
@@ -30,6 +33,9 @@ public class AssetSupplierController extends BaseController {
 
     @Autowired
     private IAssetSupplierService assetSupplierService;
+
+    @Autowired
+    private IAssetCategoryService assetCategoryService;
 
     @ApiOperation("新增资产供应商")
     @PutMapping("/add")
@@ -43,7 +49,7 @@ public class AssetSupplierController extends BaseController {
         return R.ok(AssetSupplierMapping.INSTANCE.toAssetSupplierDetailVo(assetSupplierService.getById(supplierId)));
     }
     @ApiParam("供应商修改")
-    @PutMapping("/update")
+    @PostMapping("/update")
     public R uodateSupplier(@Validated @RequestBody AssetSupplierUpdateParameter parameter) {
         return  toResult(assetSupplierService.updateById(AssetSupplierMapping.INSTANCE.toAssetSupplier(parameter)));
     }
@@ -62,7 +68,14 @@ public class AssetSupplierController extends BaseController {
     @ApiOperation("资产供应商删除")
     @DeleteMapping("/delete/{supplierIds}")
     public R supplierDelete(@PathVariable List<Long> supplierIds) {
-        // todo 需要检测该供应商是否绑定了产品，如果绑定了产品要先删除产品并且提示用户
+        for (Long supplierId : supplierIds) {
+            LambdaQueryWrapper<AssetCategory> queryWrapper = Wrappers.lambdaQuery();
+            queryWrapper.eq(AssetCategory::getSupplierId, supplierId);
+            List<AssetCategory> byId = assetCategoryService.list(queryWrapper);
+            if (StringUtils.isNotEmpty(byId)){
+              return R.fail(WARNING_SUPPLIER_DELETE);
+            }
+        }
        return toResult(assetSupplierService.removeByIds(supplierIds));
     }
 
