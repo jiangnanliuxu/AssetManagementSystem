@@ -1,8 +1,11 @@
 package com.mashang.asset.domain.entity;
 
 
+import lombok.Data;
+
 import java.util.Date;
 
+@Data
 public class AssetDetail {
 
   private Long detailId;
@@ -18,112 +21,5 @@ public class AssetDetail {
   private Date updateTime;
   private String updateBy;
 
-
-  public Long getDetailId() {
-    return detailId;
-  }
-
-  public void setDetailId(Long detailId) {
-    this.detailId = detailId;
-  }
-
-
-  public String getAssetName() {
-    return assetName;
-  }
-
-  public void setAssetName(String assetName) {
-    this.assetName = assetName;
-  }
-
-
-  public Double getPurchasePrice() {
-    return purchasePrice;
-  }
-
-  public void setPurchasePrice(Double purchasePrice) {
-    this.purchasePrice = purchasePrice;
-  }
-
-
-  public String getUnit() {
-    return unit;
-  }
-
-  public void setUnit(String unit) {
-    this.unit = unit;
-  }
-
-
-  public Date getPurchaseDate() {
-    return purchaseDate;
-  }
-
-  public void setPurchaseDate(Date purchaseDate) {
-    this.purchaseDate = purchaseDate;
-  }
-
-
-  public Long getOutboundStatus() {
-    return outboundStatus;
-  }
-
-  public void setOutboundStatus(Long outboundStatus) {
-    this.outboundStatus = outboundStatus;
-  }
-
-
-  public Long getAssetStatus() {
-    return assetStatus;
-  }
-
-  public void setAssetStatus(Long assetStatus) {
-    this.assetStatus = assetStatus;
-  }
-
-
-  public String getUser() {
-    return user;
-  }
-
-  public void setUser(String user) {
-    this.user = user;
-  }
-
-
-  public Date getCreateTime() {
-    return createTime;
-  }
-
-  public void setCreateTime(Date createTime) {
-    this.createTime = createTime;
-  }
-
-
-  public String getCreateBy() {
-    return createBy;
-  }
-
-  public void setCreateBy(String createBy) {
-    this.createBy = createBy;
-  }
-
-
-  public Date getUpdateTime() {
-    return updateTime;
-  }
-
-  public void setUpdateTime(Date updateTime) {
-    this.updateTime = updateTime;
-  }
-
-
-  public String getUpdateBy() {
-    return updateBy;
-  }
-
-  public void setUpdateBy(String updateBy) {
-    this.updateBy = updateBy;
-  }
 
 }
