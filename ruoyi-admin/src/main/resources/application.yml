@@ -36,6 +36,7 @@ server:
 logging:
   level:
     com.ruoyi: debug
+    com.mashang: debug
     org.springframework: warn
 
 # 用户配置
@@ -97,7 +98,7 @@ token:
   # 令牌密钥
   secret: abcdefghijklmnopqrstuvwxyz
   # 令牌有效期（默认30分钟）
-  expireTime: 30
+  expireTime: 10000
 
 # MyBatis配置
 mybatis-plus:
