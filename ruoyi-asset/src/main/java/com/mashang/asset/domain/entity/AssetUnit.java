@@ -1,21 +1,22 @@
 package com.mashang.asset.domain.entity;
 
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.mashang.asset.domain.model.BaseModel;
 import lombok.Data;
 
-import java.util.Date;
 @Data
-public class AssetUnit {
+public class AssetUnit extends BaseModel {
 
+  @TableId(type = IdType.AUTO) //主键自增
   private Long unitId;
   private String unitCode;
   private String unitName;
-  private String remark;
   private Long status;
-  private Date createTime;
-  private String createBy;
-  private Date updateTime;
-  private String updateBy;
+  @TableLogic //逻辑删除的标识
+  private String delFlag;
 
 
 

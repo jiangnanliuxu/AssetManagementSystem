@@ -1,4 +1,4 @@
-package com.sample;
+package com.mashang.asset.domain.entity;
 
 
 import lombok.Data;
