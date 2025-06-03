@@ -119,6 +119,10 @@ public class Constants
      * 用户名称
      */
     public static final String JWT_USERNAME = Claims.SUBJECT;
+    /**
+     * 机器名称
+     */
+    public static final String SYSTEM_USERNAME = "A000";
 
     /**
      * 用户头像
