@@ -5,19 +5,19 @@ import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.asset.domain.entity.AssetUnit;
+import com.mashang.asset.domain.parameter.AssetUnitCreateParameter;
 import com.mashang.asset.domain.vo.AssetUnitListVo;
 import com.mashang.asset.mapping.AssetUnitMapping;
 import com.mashang.asset.service.IAssetUnitService;
 import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.PageQuery;
 import com.ruoyi.common.core.page.TableDataInfo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -42,6 +42,13 @@ public class AssetUnitController extends BaseController {
 
         return getDataTable(result.getRecords(),result.getTotal());
 
+
+    }
+
+    @ApiOperation("资产单位添加功能")
+    @PostMapping
+    public R createUnit(@RequestBody @Validated AssetUnitCreateParameter assetUnitCreateParameter){
+        return toResult(assetUnitService.save(AssetUnitMapping.INSTANCE.toCreate(assetUnitCreateParameter)));
     }
 
 
