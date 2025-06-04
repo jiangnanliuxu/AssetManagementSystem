@@ -7,6 +7,8 @@ import lombok.Data;
 @ApiModel("资产供应商修改参数")
 @Data
 public class AssetSupplierUpdateParameter {
+    @ApiParam("供应商id")
+    private Long supplierId;
     @ApiParam("供应商名称")
     private String supplierName;
     @ApiParam("供应商类型")

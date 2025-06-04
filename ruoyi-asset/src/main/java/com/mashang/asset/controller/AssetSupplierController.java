@@ -7,6 +7,7 @@ import com.mashang.asset.domain.entity.AssetSupplier;
 import com.mashang.asset.domain.parameter.AssetSupplierAddParameter;
 import com.mashang.asset.domain.parameter.AssetSupplierLIstParameter;
 import com.mashang.asset.domain.parameter.AssetSupplierUpdateParameter;
+import com.mashang.asset.domain.vo.AssetSupplierDetailVo;
 import com.mashang.asset.domain.vo.AssetSupplierLIstVo;
 import com.mashang.asset.mapping.AssetSupplierMapping;
 import com.mashang.asset.service.IAssetCategoryService;
@@ -51,12 +52,12 @@ public class AssetSupplierController extends BaseController {
         return toResult(assetSupplierService.save(AssetSupplierMapping.INSTANCE.toAssetSupplier(parameter)));
     }
 
-    @ApiParam("供应商详细")
+    @ApiOperation("供应商详细")
     @GetMapping("/detail/{supplierId}")
-    public R supplierDetail(@PathVariable Long supplierId) {
+    public R<AssetSupplierDetailVo> supplierDetail(@PathVariable Long supplierId) {
         return R.ok(AssetSupplierMapping.INSTANCE.toAssetSupplierDetailVo(assetSupplierService.getById(supplierId)));
     }
-    @ApiParam("供应商修改")
+    @ApiOperation("资产供应商修改")
     @PostMapping("/update")
     public R uodateSupplier(@Validated @RequestBody AssetSupplierUpdateParameter parameter) {
         return  toResult(assetSupplierService.updateById(AssetSupplierMapping.INSTANCE.toAssetSupplier(parameter)));
