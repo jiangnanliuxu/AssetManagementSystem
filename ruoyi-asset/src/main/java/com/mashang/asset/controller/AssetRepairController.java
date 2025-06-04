@@ -2,20 +2,22 @@ package com.mashang.asset.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mashang.asset.domain.entity.AssetRepair;
+import com.mashang.asset.domain.entity.AssetSupplier;
 import com.mashang.asset.domain.vo.AssetRepairLIstVo;
 import com.mashang.asset.mapping.AssetRepairMapping;
 import com.mashang.asset.service.IAssetRepairService;
 import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Api(tags = "资产维修")
 @RestController
@@ -37,5 +39,14 @@ public class AssetRepairController extends BaseController {
     @GetMapping("/detail/{repairId}")
     public R assetRepairDetail(@PathVariable Long repairId){
         return R.ok(AssetRepairMapping.INSTANCE.toAssetRepairDetailVo(assetRepairService.getById(repairId)));
+    }
+    @ApiOperation("资产维修数据导出")
+    @PostMapping("/export")
+    @ResponseBody
+    public AjaxResult export()
+    {
+        List<AssetRepair> list = assetRepairService.list();
+        ExcelUtil<AssetRepair> util = new ExcelUtil<AssetRepair>(AssetRepair.class);
+        return util.exportExcel(list, "资产维修数据");
     }
 }

@@ -11,17 +11,25 @@ import com.mashang.asset.domain.vo.AssetSupplierLIstVo;
 import com.mashang.asset.mapping.AssetSupplierMapping;
 import com.mashang.asset.service.IAssetCategoryService;
 import com.mashang.asset.service.IAssetSupplierService;
+import com.ruoyi.common.annotation.Log;
 import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
+import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.util.List;
 
 import static com.ruoyi.common.constant.Constants.WARNING_SUPPLIER_DELETE;
@@ -77,6 +85,15 @@ public class AssetSupplierController extends BaseController {
             }
         }
        return toResult(assetSupplierService.removeByIds(supplierIds));
+    }
+    @ApiOperation("供应商数据导出")
+    @PostMapping("/export")
+    @ResponseBody
+    public AjaxResult export()
+    {
+        List<AssetSupplier> list = assetSupplierService.list();
+        ExcelUtil<AssetSupplier> util = new ExcelUtil<AssetSupplier>(AssetSupplier.class);
+        return util.exportExcel(list, "供应商数据");
     }
 
 }

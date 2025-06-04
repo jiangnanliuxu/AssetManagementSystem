@@ -2,19 +2,24 @@ package com.mashang.asset.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mashang.asset.domain.entity.AssetDetail;
+import com.mashang.asset.domain.entity.AssetRepair;
 import com.mashang.asset.domain.parameter.AssetDetailBandParameter;
 import com.mashang.asset.domain.vo.AssetDetailListVo;
 import com.mashang.asset.mapping.AssetDetailMapping;
 import com.mashang.asset.service.IAssetDetailService;
 import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.utils.StringUtils;
+import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 import static com.ruoyi.common.constant.Constants.ASSET_OUTBOUND_YES;
 
@@ -60,6 +65,15 @@ public class AssetDetailController extends BaseController {
     @PostMapping("/repair/{detailId}")
     public R assetDetailRepair(@PathVariable Long detailId){
         return toResult(assetDetailService.assetDetailRepair(detailId));
+    }
+    @ApiOperation("资产详细数据导出")
+    @PostMapping("/export")
+    @ResponseBody
+    public AjaxResult export()
+    {
+        List<AssetDetail> list = assetDetailService.list();
+        ExcelUtil<AssetDetail> util = new ExcelUtil<AssetDetail>(AssetDetail.class);
+        return util.exportExcel(list, "资产详细数据");
     }
 
 }
