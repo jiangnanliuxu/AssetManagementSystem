@@ -2,6 +2,7 @@ package com.mashang.asset.domain.model;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.ruoyi.common.annotation.Excel;
 import lombok.Data;
 
@@ -22,5 +23,7 @@ public class BaseModel2 {
     @Excel(name = "更新时间", width = 30, dateFormat = "yyyy-MM-dd HH:mm:ss", sort = 1)
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private Date updateTime;
+    @TableLogic
+    private String delFlag;
 
 }
