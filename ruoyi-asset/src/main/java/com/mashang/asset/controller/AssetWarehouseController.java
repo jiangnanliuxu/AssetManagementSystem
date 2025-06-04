@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.asset.domain.entity.AssetWarehouse;
 import com.mashang.asset.domain.parameter.AssWarehouseAddParameter;
+import com.mashang.asset.domain.parameter.AssWarehouseUpdateParameter;
 import com.mashang.asset.domain.vo.AssetWarehouseListVo;
 import com.mashang.asset.mapping.AssetWarehouseMapping;
 import com.mashang.asset.service.IAssetWarehouseService;
@@ -16,6 +17,7 @@ import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,6 +51,14 @@ public class AssetWarehouseController extends BaseController {
     public R insertWarehouse(@RequestBody @Validated AssWarehouseAddParameter assWarehouseAddParameter){
 
         return toResult(assetWarehouseService.save(AssetWarehouseMapping.INSTANCE.toCreate(assWarehouseAddParameter)));
+
+    }
+
+    @ApiOperation("修改资产仓库")
+    @PutMapping
+    public R updateWarehouse(@RequestBody @Validated AssWarehouseUpdateParameter assWarehouseUpdateParameter, BindingResult result){
+
+        return toResult(assetWarehouseService.updateById(AssetWarehouseMapping.INSTANCE.toUpdate(assWarehouseUpdateParameter)));
 
     }
 
