@@ -18,11 +18,6 @@ public class AssetWarehouse extends BaseModel {
   private String address;
   private Long managerId;
   private Long status;
-  private Date createTime;
-  private String createBy;
-  private String remark;
-  private Date updateTime;
-  private String updateBy;
 
 
 
