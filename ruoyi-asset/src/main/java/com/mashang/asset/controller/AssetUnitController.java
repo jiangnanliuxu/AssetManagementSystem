@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.asset.domain.entity.AssetUnit;
 import com.mashang.asset.domain.parameter.AssetUnitCreateParameter;
+import com.mashang.asset.domain.parameter.AssetUnitUpdateParameter;
 import com.mashang.asset.domain.vo.AssetUnitListVo;
 import com.mashang.asset.mapping.AssetUnitMapping;
 import com.mashang.asset.service.IAssetUnitService;
@@ -14,6 +15,7 @@ import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.PageQuery;
 import com.ruoyi.common.core.page.TableDataInfo;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -49,6 +51,26 @@ public class AssetUnitController extends BaseController {
     @PostMapping
     public R createUnit(@RequestBody @Validated AssetUnitCreateParameter assetUnitCreateParameter){
         return toResult(assetUnitService.save(AssetUnitMapping.INSTANCE.toCreate(assetUnitCreateParameter)));
+    }
+
+    @ApiOperation("资产单位编辑功能")
+    @PutMapping
+    public R updateUnit(@RequestBody @Validated AssetUnitUpdateParameter assetUnitUpdateParameter){
+        return toResult(assetUnitService.updateById(AssetUnitMapping.INSTANCE.toUpdate(assetUnitUpdateParameter)));
+    }
+
+
+    @ApiOperation("查询资产单位状态")
+    @GetMapping("/status")
+    public R selectUnitStatus(){
+        return R.ok(AssetUnitMapping.INSTANCE.toStatusVo(assetUnitService.list()));
+    }
+
+    @ApiOperation("批量删除单位")
+    @DeleteMapping("/{unitIds}")
+    @ApiImplicitParam(name = "unitIds",value = "多个单位id",required = true)
+    public R deleteById(@PathVariable List<Long> unitIds){
+        return toResult(assetUnitService.removeBatchByIds(unitIds));
     }
 
 

@@ -3,9 +3,14 @@ package com.mashang.asset.mapping;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.asset.domain.entity.AssetUnit;
 import com.mashang.asset.domain.parameter.AssetUnitCreateParameter;
+import com.mashang.asset.domain.parameter.AssetUnitUpdateParameter;
 import com.mashang.asset.domain.vo.AssetUnitListVo;
+import com.mashang.asset.domain.vo.AssetUnitStatusVo;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
+
+import java.util.List;
 
 @Mapper
 public interface AssetUnitMapping {
@@ -14,6 +19,14 @@ public interface AssetUnitMapping {
 
     Page<AssetUnitListVo> toPage(Page<AssetUnit> unitPage);
 
+    // 单位新增转实体
     AssetUnit toCreate(AssetUnitCreateParameter assetUnitCreateParameter);
+
+    // 单位编辑转实体
+    @Mapping(source = "unitId", target = "unitId")
+    AssetUnit toUpdate(AssetUnitUpdateParameter assetUnitUpdateParameter);
+
+    // 单位列表转状态
+    List<AssetUnitStatusVo> toStatusVo(List<AssetUnit> assetUnits);
 
 }

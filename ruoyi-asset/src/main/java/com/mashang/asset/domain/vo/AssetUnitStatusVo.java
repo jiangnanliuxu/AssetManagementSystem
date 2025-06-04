@@ -1,0 +1,20 @@
+package com.mashang.asset.domain.vo;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+import javax.validation.constraints.NotNull;
+
+@Data
+@ApiModel("资产单位状态参数")
+public class AssetUnitStatusVo {
+
+    @ApiModelProperty(value = "资产单位id",required = true)
+    @NotNull(message = "资产单位id不能为空")
+    private Long unitId;
+    @ApiModelProperty(value = "资产单位状态",required = true)
+    @NotNull(message = "1-正常，0-异常")
+    private Long status;
+
+}
