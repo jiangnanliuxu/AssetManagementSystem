@@ -4,6 +4,7 @@ package com.mashang.asset.domain.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.mashang.asset.domain.model.BaseModel;
 import com.ruoyi.common.annotation.Excel;
 import lombok.Data;
@@ -25,5 +26,6 @@ public class AssetSupplier extends BaseModel {
   private String phone;
   @Excel(name = "供应商状态" ,readConverterExp = "状态（1: 正常, 0: 异常）")
   private Long status;
+
 
 }

@@ -3,6 +3,7 @@ package com.mashang.asset.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.mashang.asset.domain.model.BaseModel2;
 import com.ruoyi.common.annotation.Excel;
 import lombok.Data;
@@ -25,6 +26,7 @@ public class AssetRepair  extends BaseModel2 {
   private Long repairUserId;
   @Excel(name = "报修人")
   private String repairUser;
+
 
 
 }
