@@ -32,8 +32,9 @@ public class AssetDetailServiceImpl extends ServiceImpl<AssetDetailMapper, Asset
         assetRepair.setAssetId("BZ"+DateUtils.getDate()+ SecurityUtils.getUsername());
         assetRepair.setAssetName(assetDetail.getAssetName());
         assetRepair.setAssetCategory("按人出库");
-        assetRepair.setAssetWarehouse
-                (assetPurchaseMapper.selectById(assetDetail.getAssetPurchaseId()).getDefaultRepository());
+        assetRepair.setAssetPurchaseId(assetDetail.getAssetPurchaseId());
+        assetRepair.setAssetWarehouse(
+                assetPurchaseMapper.selectById(assetDetail.getAssetPurchaseId()).getDefaultRepository());
         assetRepair.setRepairUserId(SecurityUtils.getUserId());
         assetRepair.setRepairUser(SecurityUtils.getUsername());
        return assetRepairMapper.insert(assetRepair);

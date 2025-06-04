@@ -1,14 +1,16 @@
 package com.mashang.asset.domain.entity;
 
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
 public class AssetPurchase {
-
-  private Long purchaseId;
+  @TableId(type = IdType.AUTO)
+  private Long assetPurchaseId;
   private String assetName;
   private Long submitStatus;
   private Long auditStatus;

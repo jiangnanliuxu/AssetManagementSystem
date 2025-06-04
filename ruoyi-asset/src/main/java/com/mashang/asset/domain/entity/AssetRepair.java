@@ -26,6 +26,8 @@ public class AssetRepair  extends BaseModel2 {
   private Long repairUserId;
   @Excel(name = "报修人")
   private String repairUser;
+  @Excel(name = "资产采购ID")
+  private Long assetPurchaseId;
 
 
 

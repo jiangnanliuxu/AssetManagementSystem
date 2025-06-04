@@ -7,6 +7,7 @@ import com.mashang.asset.domain.parameter.AssetDetailBandParameter;
 import com.mashang.asset.domain.vo.AssetDetailListVo;
 import com.mashang.asset.mapping.AssetDetailMapping;
 import com.mashang.asset.service.IAssetDetailService;
+import com.mashang.asset.service.IAssetRepairService;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
@@ -30,6 +31,9 @@ public class AssetDetailController extends BaseController {
     @Autowired
     private IAssetDetailService assetDetailService;
 
+    @Autowired
+    private IAssetRepairService assetRepairService;
+
     @ApiOperation("资产详情列表")
     @GetMapping("/list")
     public TableDataInfo<AssetDetailListVo> assetDetailList(@Validated String assetName) {
@@ -48,13 +52,14 @@ public class AssetDetailController extends BaseController {
             queryWrapper.eq(AssetDetail::getDetailId,detailId);
             queryWrapper.eq(AssetDetail::getOutboundStatus,ASSET_OUTBOUND_YES);
             if (StringUtils.isNotEmpty(assetDetailService.list(queryWrapper))){
+                System.out.println("++++++");
                 AssetDetail one = assetDetailService.getOne(queryWrapper);
                 return R.fail(one.getAssetName()+"已经被"+one.getUser()+"出库,请勿重复出库");
             }
         }
         for (Long detailId : parameter.getDetailIds()) {
             AssetDetail byId = assetDetailService.getById(detailId);
-            byId.setAssetStatus(ASSET_OUTBOUND_YES);
+            byId.setOutboundStatus(ASSET_OUTBOUND_YES);
             byId.setUser(parameter.getUser());
             assetDetailService.updateById(byId);
         }
@@ -64,6 +69,12 @@ public class AssetDetailController extends BaseController {
     @ApiOperation("资产详情报修")
     @PostMapping("/repair/{detailId}")
     public R assetDetailRepair(@PathVariable Long detailId){
+        LambdaQueryWrapper<AssetRepair> queryWrapper=new LambdaQueryWrapper<>();
+        queryWrapper.eq(AssetRepair::getAssetPurchaseId,assetDetailService.getById(detailId).getAssetPurchaseId());
+        // 重复保修判定功能
+        if (StringUtils.isNotEmpty(assetRepairService.list(queryWrapper))){
+            return R.fail("该"+assetDetailService.getById(detailId).getAssetName()+"已报修");
+        }
         return toResult(assetDetailService.assetDetailRepair(detailId));
     }
     @ApiOperation("资产详细数据导出")
