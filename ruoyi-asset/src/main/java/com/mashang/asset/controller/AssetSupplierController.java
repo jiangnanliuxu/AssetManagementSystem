@@ -3,6 +3,7 @@ package com.mashang.asset.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.mashang.asset.domain.entity.AssetCategory;
+import com.mashang.asset.domain.entity.AssetRepair;
 import com.mashang.asset.domain.entity.AssetSupplier;
 import com.mashang.asset.domain.parameter.AssetSupplierAddParameter;
 import com.mashang.asset.domain.parameter.AssetSupplierLIstParameter;
@@ -70,6 +71,7 @@ public class AssetSupplierController extends BaseController {
         queryWrapper.like(StringUtils.isNotEmpty(parameter.getSupplierName()),
                 AssetSupplier::getSupplierName, parameter.getSupplierName());
         queryWrapper.eq(StringUtils.isNotEmpty(parameter.getType()),AssetSupplier::getType,parameter.getType());
+        queryWrapper.orderByDesc(AssetSupplier::getCreateTime);
         startPage();
         return getDataTable(AssetSupplierMapping.INSTANCE.toAssetSupplierLIstVo(assetSupplierService.list(queryWrapper)));
     }
