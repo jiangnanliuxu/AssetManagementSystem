@@ -4,8 +4,9 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.asset.domain.entity.AssetUnit;
 import com.mashang.asset.domain.parameter.AssetUnitCreateParameter;
 import com.mashang.asset.domain.parameter.AssetUnitUpdateParameter;
+import com.mashang.asset.domain.query.AssetUnitNameQuety;
 import com.mashang.asset.domain.vo.AssetUnitListVo;
-import com.mashang.asset.domain.vo.AssetUnitStatusVo;
+import com.mashang.asset.domain.query.AssetUnitStatusQuery;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.factory.Mappers;
@@ -27,6 +28,10 @@ public interface AssetUnitMapping {
     AssetUnit toUpdate(AssetUnitUpdateParameter assetUnitUpdateParameter);
 
     // 单位列表转状态
-    List<AssetUnitStatusVo> toStatusVo(List<AssetUnit> assetUnits);
+    List<AssetUnitStatusQuery> toStatus(List<AssetUnit> assetUnits);
+
+    // 单位列表转名称
+    List<AssetUnitNameQuety> toName(List<AssetUnit> assetUnits);
+
 
 }

@@ -1,16 +1,21 @@
 package com.mashang.asset.domain.entity;
 
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.mashang.asset.domain.model.BaseModel;
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
-public class AssetCategory {
+public class AssetCategory extends BaseModel {
 
+  @TableId(type = IdType.AUTO) //主键自增
   private Long categoryId;
   private String categoryName;
   private String categoryCode;
+  private String categoryType;
   private String specification;
   private String model;
   private String size;
@@ -21,11 +26,6 @@ public class AssetCategory {
   private Double salesPrice;
   private String materialImags;
   private Long supplierId;
-  private Date createTime;
-  private String createBy;
-  private Date updateTime;
-  private String updateBy;
-  private String materialDiagram;
   private Long status;
 
 

@@ -66,7 +66,7 @@ public class AssetUnitController extends BaseController {
     @ApiOperation("查询资产单位状态")
     @GetMapping("/status")
     public R selectUnitStatus(){
-        return R.ok(AssetUnitMapping.INSTANCE.toStatusVo(assetUnitService.list()));
+        return R.ok(AssetUnitMapping.INSTANCE.toStatus(assetUnitService.list()));
     }
 
     @ApiOperation("批量删除单位")

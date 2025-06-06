@@ -1,4 +1,4 @@
-package com.mashang.asset.domain.vo;
+package com.mashang.asset.domain.query;
 
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
@@ -8,7 +8,7 @@ import javax.validation.constraints.NotNull;
 
 @Data
 @ApiModel("资产单位状态参数")
-public class AssetUnitStatusVo {
+public class AssetUnitStatusQuery {
 
     @ApiModelProperty(value = "资产单位id",required = true)
     @NotNull(message = "资产单位id不能为空")

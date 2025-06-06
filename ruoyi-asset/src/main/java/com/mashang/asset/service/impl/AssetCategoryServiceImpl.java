@@ -7,5 +7,6 @@ import com.mashang.asset.service.IAssetCategoryService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AssetCategoryServiceImpl extends ServiceImpl<AssetCategoryMapper, AssetCategory> implements IAssetCategoryService {
+public class AssetCategoryServiceImpl extends ServiceImpl<AssetCategoryMapper, AssetCategory>
+        implements IAssetCategoryService {
 }
