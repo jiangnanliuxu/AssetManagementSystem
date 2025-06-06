@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.mashang.asset.domain.entity.AssetSupplier;
 import com.mashang.asset.domain.entity.AssetUnit;
 import com.mashang.asset.domain.parameter.AssetUnitCreateParameter;
 import com.mashang.asset.domain.parameter.AssetUnitUpdateParameter;
@@ -11,9 +12,11 @@ import com.mashang.asset.domain.vo.AssetUnitListVo;
 import com.mashang.asset.mapping.AssetUnitMapping;
 import com.mashang.asset.service.IAssetUnitService;
 import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.PageQuery;
 import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiOperation;
@@ -48,7 +51,7 @@ public class AssetUnitController extends BaseController {
     }
 
     @ApiOperation("资产单位添加功能")
-    @PostMapping
+    @PostMapping("/create")
     public R createUnit(@RequestBody @Validated AssetUnitCreateParameter assetUnitCreateParameter){
         return toResult(assetUnitService.save(AssetUnitMapping.INSTANCE.toCreate(assetUnitCreateParameter)));
     }
@@ -75,6 +78,15 @@ public class AssetUnitController extends BaseController {
 
 
 
+    @ApiOperation("单位信息数据导出")
+    @PostMapping("/export")
+    @ResponseBody
+    public AjaxResult unit()
+    {
+        List<AssetUnit> list = assetUnitService.list();
+        ExcelUtil<AssetUnit> util = new ExcelUtil<AssetUnit>(AssetUnit.class);
+        return util.exportExcel(list, "单位信息数据");
+    }
 
 
 
