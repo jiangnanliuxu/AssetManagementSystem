@@ -4,6 +4,7 @@ package com.mashang.asset.domain.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.mashang.asset.domain.model.BaseModel;
 import lombok.Data;
 
@@ -18,7 +19,8 @@ public class AssetWarehouse extends BaseModel {
   private String address;
   private Long managerId;
   private Long status;
-
+  @TableLogic //逻辑删除标识
+  private String delFlag;
 
 
 }
