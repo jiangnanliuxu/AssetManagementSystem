@@ -3,6 +3,7 @@ package com.mashang.asset.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mashang.asset.domain.entity.AssetDetail;
 import com.mashang.asset.domain.entity.AssetRepair;
+import com.mashang.asset.domain.entity.AssetSupplier;
 import com.mashang.asset.domain.parameter.AssetDetailBandParameter;
 import com.mashang.asset.domain.vo.AssetDetailListVo;
 import com.mashang.asset.mapping.AssetDetailMapping;
@@ -39,6 +40,7 @@ public class AssetDetailController extends BaseController {
     public TableDataInfo<AssetDetailListVo> assetDetailList(@Validated String assetName) {
         LambdaQueryWrapper<AssetDetail> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.like(StringUtils.isNotEmpty(assetName), AssetDetail::getAssetName, assetName);
+        queryWrapper.orderByDesc(AssetDetail::getCreateTime);
         startPage();
         return getDataTable(AssetDetailMapping.INSTANCE.toAssetDetailListVo(assetDetailService.list(queryWrapper)));
     }
@@ -52,7 +54,6 @@ public class AssetDetailController extends BaseController {
             queryWrapper.eq(AssetDetail::getDetailId,detailId);
             queryWrapper.eq(AssetDetail::getOutboundStatus,ASSET_OUTBOUND_YES);
             if (StringUtils.isNotEmpty(assetDetailService.list(queryWrapper))){
-                System.out.println("++++++");
                 AssetDetail one = assetDetailService.getOne(queryWrapper);
                 return R.fail(one.getAssetName()+"已经被"+one.getUser()+"出库,请勿重复出库");
             }

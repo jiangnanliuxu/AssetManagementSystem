@@ -31,6 +31,7 @@ public class AssetRepairController extends BaseController {
     public TableDataInfo<AssetRepairLIstVo> assetRepairList(String assetName){
         LambdaQueryWrapper<AssetRepair> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.like(StringUtils.isNotEmpty(assetName), AssetRepair::getAssetName, assetName);
+        queryWrapper.orderByDesc(AssetRepair::getCreateTime);
         startPage();
         return getDataTable(AssetRepairMapping.INSTANCE.toAssetRepairLIstVo(assetRepairService.list(queryWrapper)));
     }
