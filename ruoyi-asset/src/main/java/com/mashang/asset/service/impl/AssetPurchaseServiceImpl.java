@@ -7,14 +7,18 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
+import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
+import com.mashang.asset.domain.query.SubmitRequest;
 import com.mashang.asset.mapper.AssetPurchaseMapper;
 import com.mashang.asset.service.IAssetPurchaseService;
 import com.ruoyi.common.utils.SecurityUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -38,18 +42,51 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
     }
 
     @Override
-    public Page<AssetPurchaseSupplierListParameter> page(Long supplierId, Integer pageNum, Integer pageSize) {
+    public AssetPurchaseSupplierListParameter page(String supplierName) {
 
-        PageHelper.startPage(pageNum,pageSize);
-        List<AssetPurchaseSupplierListParameter> list =assetPurchaseMapper.page(supplierId);
-        Page<AssetPurchaseSupplierListParameter> pageVo = new Page<>();
-        PageInfo<AssetPurchaseSupplierListParameter> pageInfo = new PageInfo<>();
-        pageVo.setTotal(pageInfo.getTotal());
-        pageVo.setRecords(list);
+        AssetPurchaseSupplierListParameter pageVo =assetPurchaseMapper.page(supplierName);
         return pageVo;
 
     }
 
+    @Override
+    public Page<AssetPurchaseListParameter> toPage(String assetName, Integer pageNum, Integer pageSize) {
+        PageHelper.startPage(pageNum,pageSize);
+        List<AssetPurchaseListParameter> assetPurchaseListParameters = assetPurchaseMapper.toPage(assetName);
+        Page<AssetPurchaseListParameter> pageVo = new Page<>();
+        PageInfo<AssetPurchaseListParameter> pageInfo = new PageInfo<>(assetPurchaseListParameters);
+        pageVo.setTotal(pageInfo.getTotal());
+        pageVo.setRecords(assetPurchaseListParameters);
+        return pageVo;
+    }
 
+
+    // 5.2.3 提交审核
+    @Override
+    @Transactional
+    public int submitForReview(List<Long> assetPurchaseIds) {
+        if (assetPurchaseIds == null || assetPurchaseIds.isEmpty()) {
+            throw new RuntimeException("请选择要提交的采购项");
+        }
+
+        List<Long> validIds = assetPurchaseMapper.selectValidIds(assetPurchaseIds);
+        if(validIds.size() < assetPurchaseIds.size()){
+            List<Long> invalidIds = new ArrayList<>(assetPurchaseIds);
+            invalidIds.removeAll(validIds);
+            throw new RuntimeException("ID无效: " + invalidIds);
+        }
+
+        List<AssetPurchase> purchases = assetPurchaseMapper.selectSubmitStatus(assetPurchaseIds);
+        for (AssetPurchase assetPurchase : purchases){
+            if(assetPurchase.getSubmitStatus() == 1){
+                throw new RuntimeException("采购项【"+ assetPurchase.getAssetName() + "】已提交，不能重复提交");
+            }
+            if (assetPurchase.getAuditStatus() == 1 || assetPurchase.getStorageStatus() == 1){
+                throw new RuntimeException("采购项【" + assetPurchase.getAssetName() + "】已审核或入库 不能提交");
+            }
+        }
+
+        return assetPurchaseMapper.batchUpdateSubmitStatus(assetPurchaseIds, 1L);
+    }
 
 }

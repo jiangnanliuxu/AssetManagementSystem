@@ -3,6 +3,7 @@ package com.mashang.asset.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.mashang.asset.domain.entity.AssetPurchase;
+import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
 import io.lettuce.core.dynamic.annotation.Param;
@@ -14,6 +15,20 @@ public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
     int insertPurchase(List<AssetPurchaseAddParameter> assetPurchaseAddParameter);
 
     //导入供应商信息
-    List<AssetPurchaseSupplierListParameter> page(@Param("supplierId")Long supplierId);
+    AssetPurchaseSupplierListParameter page(@Param("supplierName")String supplierName);
 
+    //分页查询资产信息
+    List<AssetPurchaseListParameter> toPage(@Param("assetName")String assetName);
+
+        //批量更新提交状态
+        int batchUpdateSubmitStatus(@Param("PurchaseId") List<Long> assetPurchaseId,
+                                    @Param("submitStatus") Long submitStatus);
+
+        //批量更新提交状态查询
+        List<Long> selectValidIds(@Param("assetPurchaseId") List<Long> assetPurchaseId);
+
+        //检查采购项状态
+        List<AssetPurchase> selectSubmitStatus(@Param("ids")List<Long> assetPurchaseId);
 }
+
+

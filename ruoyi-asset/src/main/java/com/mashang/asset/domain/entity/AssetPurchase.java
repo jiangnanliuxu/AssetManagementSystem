@@ -2,6 +2,7 @@ package com.mashang.asset.domain.entity;
 
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.mashang.asset.domain.model.BaseModel;
@@ -55,8 +56,9 @@ public class AssetPurchase extends BaseModel {
   @TableLogic //逻辑删除标识
   private String delFlag;
 
+  @TableField(exist = false)
   private AssetSupplier assetSupplier;
-
+  @TableField(exist = false)
   private AssetCategory assetCategory;
 
 }

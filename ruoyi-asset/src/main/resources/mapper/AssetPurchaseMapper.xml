@@ -2,6 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.mashang.asset.mapper.AssetPurchaseMapper">
 
+    <!-- 5.2.2 新增采购 -->
     <insert id="insertPurchase">
         INSERT INTO asset_purchase
         (
@@ -12,7 +13,8 @@
         VALUES
            <foreach collection="list" item="asset_purchase" index="index" separator=",">
                (
-               #{assetName}, #{purchasePrice}, #{salePrice},
+               #{assetName}, 0,0,0,
+               #{purchasePrice}, #{salePrice},
                #{purchaseQuantity}, #{availableQuantity}, #{model}, #{specification}, #{category}, #{size}, #{weight}, #{volume},
                #{material}, #{purpose}, #{warehouseName}, #{supplierId}
                )
@@ -20,6 +22,7 @@
 
     </insert>
 
+    <!-- 5.2.2 查询供应商 -->
     <resultMap id="PageSupplier" type="AssetPurchaseSupplierListParameter">
         <id property="supplierId" column="supplier_id"></id>
         <id property="assetPurchaseId" column="asset_purchase_id"></id>
@@ -51,6 +54,74 @@
         WHERE t2.del_flag = 0
     </select>
 
+    <!-- 5.2.1 采购列表查询 -->
+    <resultMap id="pagePurchase" type="AssetPurchaseListParameter">
+        <id property="assetPurchaseId" column="asset_purchase_id"></id>
+        <result property="assetName" column="asset_name"></result>
+        <result property="submitStatus" column="submit_status"></result>
+        <result property="auditStatus" column="audit_status"></result>
+        <result property="storageStatus" column="storage_status"></result>
+        <result property="purchasePrice" column="purchase_price"></result>
+        <result property="salePrice" column="sale_price"></result>
+        <result property="purchaseQuantity" column="purchase_quantity"></result>
+        <result property="storageQuantity" column="storage_quantity"></result>
+        <result property="model" column="model"></result>
+        <result property="specification" column="specification"></result>
+    </resultMap>
+    
+    <select id="toPage" resultMap="pagePurchase">
+        SELECT
+            t1.asset_purchase_id,
+            t1.asset_name,
+            t1.submit_status,
+            t1.audit_status,
+            t1.storage_status,
+            t1.purchase_price,
+            t1.sale_price,
+            t1.purchase_quantity,
+            t1.storage_quantity,
+            t1.model,
+            t1.specification
+        FROM
+            asset_purchase t1
 
+    </select>
+
+    <!-- 5.2.3 批量更新提交状态 -->
+    <update id="batchUpdateSubmitStatus">
+        UPDATE asset_purchase
+        SET submit_status = #{submitStatus}
+        WHERE asset_purchase_id IN
+        <foreach item="id" collection="PurchaseId" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <!-- 5.2.3 批量更新提交状态查询 -->
+    <select id="selectValidIds" resultType="java.lang.Long">
+        SELECT asset_purchase_id
+        FROM asset_purchase
+        WHERE asset_purchase_id IN
+        <foreach item="id" collection="assetPurchaseId" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <!-- 5.2.3 检查采购项状态 -->
+    <select id="selectSubmitStatus" resultType="AssetPurchase">
+        SELECT
+        asset_purchase_id,
+        asset_name,
+        submit_status,
+        audit_status,
+        storage_status
+        FROM
+        asset_purchase
+        WHERE
+        asset_purchase_id IN
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
 
 </mapper>

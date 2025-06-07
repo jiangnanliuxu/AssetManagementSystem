@@ -118,12 +118,10 @@ public class AssetCategoryController extends BaseController {
 
     @ApiOperation("导入供应商信息")
     @GetMapping("/page")
-    public TableDataInfo page(@ApiParam(value = "供应商id")Long supplierId,
-                              @ApiParam(value = "页码")Integer pageNum,
-                              @ApiParam(value = "单页最大容量")Integer pageSize){
+    public AssetPurchaseSupplierListParameter page(@ApiParam(value = "供应商名称")String supplierName){
 
-        Page<AssetPurchaseSupplierListParameter> page = assetPurchaseService.page(supplierId,pageNum,pageSize);
-        return new TableDataInfo(page.getRecords(),page.getTotal());
+        AssetPurchaseSupplierListParameter page = assetPurchaseService.page(supplierName);
+        return page;
 
     }
 
