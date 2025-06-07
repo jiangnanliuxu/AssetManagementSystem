@@ -73,7 +73,6 @@ public class AssetPurchaseController extends BaseController {
             int result = assetPurchaseService.submitForReview(request.getAssetPurchaseId());
             return R.ok("成功提交 " + result + " 项采购申请");
         } catch (RuntimeException e) {
-
             return R.fail(e.getMessage());
         }
     }

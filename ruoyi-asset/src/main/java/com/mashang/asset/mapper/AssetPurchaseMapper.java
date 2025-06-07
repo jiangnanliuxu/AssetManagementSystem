@@ -25,10 +25,10 @@ public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
                                     @Param("submitStatus") Long submitStatus);
 
         //批量更新提交状态查询
-        List<Long> selectValidIds(@Param("assetPurchaseId") List<Long> assetPurchaseId);
+        List<Long> selectValidIds(List<Long> assetPurchaseId);
 
         //检查采购项状态
-        List<AssetPurchase> selectSubmitStatus(@Param("ids")List<Long> assetPurchaseId);
+        List<AssetPurchase> selectSubmitStatus(List<Long> assetPurchaseId);
 }
 
 
