@@ -6,7 +6,9 @@ import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
+import com.mashang.asset.domain.query.PurchaseStatus;
 import io.lettuce.core.dynamic.annotation.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -20,15 +22,20 @@ public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
     //分页查询资产信息
     List<AssetPurchaseListParameter> toPage(@Param("assetName")String assetName);
 
-        //批量更新提交状态
-        int batchUpdateSubmitStatus(@Param("PurchaseId") List<Long> assetPurchaseId,
-                                    @Param("submitStatus") Long submitStatus);
+    //批量更新提交状态
+    int batchUpdateSubmitStatus(@Param("PurchaseId") List<Long> assetPurchaseId,
+                                @Param("submitStatus") Long submitStatus);
 
-        //批量更新提交状态查询
-        List<Long> selectValidIds(List<Long> assetPurchaseId);
+    //批量更新提交状态查询
+    List<Long> selectValidIds(List<Long> assetPurchaseId);
 
-        //检查采购项状态
-        List<AssetPurchase> selectSubmitStatus(List<Long> assetPurchaseId);
+    //检查采购项状态
+    List<AssetPurchase> selectSubmitStatus(List<Long> assetPurchaseId);
+
+    //更新入库操作
+    int updateStorageStatus(@Param("assetPurchaseId")Long assetPurchaseId);
+    //入库查询id
+    PurchaseStatus selectStatusById(Long assetPurchaseId);
 }
 
 

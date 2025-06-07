@@ -124,4 +124,29 @@
         </foreach>
     </select>
 
+    <!-- 5.2.4 更新入库状态 -->
+    <update id="updateStorageStatus" parameterType="long">
+        UPDATE asset_purchase
+        SET storage_status = 1
+        WHERE asset_purchase_id = #{id}
+        AND audit_status = 1
+        AND storage_status = 0
+        AND del_flag = '0'  <!-- 添加逻辑删除条件 -->
+    </update>
+
+    <resultMap id="statusResultMap" type="PurchaseStatus">
+        <id property="assetPurchaseId" column="asset_purchase_id"/>
+        <result property="auditStatus" column="audit_status"/>
+        <result property="storageStatus" column="storage_status"/>
+    </resultMap>
+
+    <!-- 查询状态信息 -->
+    <select id="selectStatusById" resultMap="statusResultMap">
+        SELECT
+            asset_purchase_id,
+            audit_status,
+            storage_status
+        FROM asset_purchase
+        WHERE asset_purchase_id = #{id}
+    </select>
 </mapper>

@@ -18,4 +18,6 @@ public interface IAssetPurchaseService extends IService<AssetPurchase> {
     Page<AssetPurchaseListParameter> toPage(String assetName,Integer pageNum,Integer pageSize);
 
     int submitForReview(List<Long> assetPurchaseId);
+
+    int toStorage(Long assetPurchaseId);
 }

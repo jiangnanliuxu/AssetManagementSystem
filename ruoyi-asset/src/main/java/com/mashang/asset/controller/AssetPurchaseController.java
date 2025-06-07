@@ -1,9 +1,12 @@
 package com.mashang.asset.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.asset.domain.entity.AssetPurchase;
+import com.mashang.asset.domain.entity.AssetWarehouse;
 import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
@@ -12,9 +15,11 @@ import com.mashang.asset.domain.vo.MsTableDataVo;
 import com.mashang.asset.mapping.AssetPurchaseMapping;
 import com.mashang.asset.service.IAssetPurchaseService;
 import com.ruoyi.common.core.controller.BaseController;
+import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.PageQuery;
 import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.lettuce.core.dynamic.annotation.Param;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -25,6 +30,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.xml.transform.Result;
+import java.util.ArrayList;
 import java.util.List;
 
 @Api(tags = "资产采购")
@@ -75,6 +81,82 @@ public class AssetPurchaseController extends BaseController {
         } catch (RuntimeException e) {
             return R.fail(e.getMessage());
         }
+    }
+
+    @ApiOperation("资产入库")
+    @PostMapping("/storage/{assetPurchaseId}")
+    public R updateStorage(@PathVariable Long assetPurchaseId){
+
+        try{
+            int result = assetPurchaseService.toStorage(assetPurchaseId);
+
+            if (result > 0 ){
+                return R.ok("入库操作成功");
+            }else {
+                return R.fail("入库失败");
+            }
+        } catch (RuntimeException e){
+            return R.fail(e.getMessage());
+        }
+
+    }
+    //mybatisPlus实现删除资产采购
+    @ApiOperation("删除资产采购记录")
+    @DeleteMapping("/delete/{assetPurchaseId}")
+    public R deleteAssetPurchases(@PathVariable List<Long> assetPurchaseId) {
+        if (assetPurchaseId == null || assetPurchaseId.isEmpty()) {
+            return R.fail("请选择要删除的记录");
+        }
+
+        //查询符合条件的记录
+        List<AssetPurchase> purchases = assetPurchaseService.list(
+                new QueryWrapper<AssetPurchase>()
+                        .select("asset_purchase_id", "submit_status", "audit_status", "storage_status", "del_flag")
+                        .in("asset_purchase_id", assetPurchaseId)
+        );
+
+        //筛选可删除的记录
+        List<Long> canDeleteIds = new ArrayList<>();
+        List<Long> cannotDeleteIds = new ArrayList<>();
+
+        for (AssetPurchase purchase : purchases) {
+            if ("2".equals(purchase.getDelFlag())) {
+                continue; // 已删除的跳过
+            }
+
+            if (purchase.getAuditStatus() == 1 || purchase.getStorageStatus() == 1) {
+                cannotDeleteIds.add(purchase.getAssetPurchaseId());
+            } else {
+                canDeleteIds.add(purchase.getAssetPurchaseId());
+            }
+        }
+
+        //执行删除
+        if (!canDeleteIds.isEmpty()) {
+            UpdateWrapper<AssetPurchase> updateWrapper = new UpdateWrapper<>();
+            updateWrapper.set("del_flag", "2")
+                    .in("asset_purchase_id", canDeleteIds)
+                    .eq("del_flag", "0");
+
+            assetPurchaseService.update(updateWrapper);
+        }
+
+        //返回结果
+        if (!cannotDeleteIds.isEmpty()) {
+            return R.ok("部分删除成功，以下记录不可删除: " + cannotDeleteIds);
+        }
+        return R.ok("成功删除 " + canDeleteIds.size() + " 条记录");
+    }
+
+    @ApiOperation("资产采购导出")
+    @PostMapping("/export1")
+    @ResponseBody
+    public AjaxResult export1(){
+
+        List<AssetPurchase> list = assetPurchaseService.list();
+        ExcelUtil<AssetPurchase> util = new ExcelUtil<AssetPurchase>(AssetPurchase.class);
+        return util.exportExcel(list,"采购数据");
+
     }
 
 }

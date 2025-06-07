@@ -9,10 +9,9 @@ import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
-import com.mashang.asset.domain.query.SubmitRequest;
+import com.mashang.asset.domain.query.PurchaseStatus;
 import com.mashang.asset.mapper.AssetPurchaseMapper;
 import com.mashang.asset.service.IAssetPurchaseService;
-import com.ruoyi.common.utils.SecurityUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -87,6 +86,25 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
         }
 
         return assetPurchaseMapper.batchUpdateSubmitStatus(assetPurchaseIds, 1L);
+    }
+
+    @Override
+    public int toStorage(Long assetPurchaseId) {
+
+        PurchaseStatus status = assetPurchaseMapper.selectStatusById(assetPurchaseId);
+
+        if (status == null){
+            throw new RuntimeException("采购记录不存在");
+        }
+        if (status.getAuditStatus() != 1){
+            throw new RuntimeException("只有审核通过的记录才能入库");
+        }
+        if (status.getStorageStatus() == 1){
+            throw new RuntimeException("该资产已入库，请勿重复入库");
+        }
+        int result = assetPurchaseMapper.updateStorageStatus(assetPurchaseId);
+        return result;
+
     }
 
 }
