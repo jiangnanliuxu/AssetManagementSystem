@@ -1,14 +1,19 @@
 package com.mashang.asset.domain.entity;
 
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.mashang.asset.domain.model.BaseModel;
+import com.mashang.asset.domain.model.BaseModel2;
 import lombok.Data;
 
 import java.util.Date;
 
 
 @Data
-public class AssetAudit {
+public class AssetAudit extends BaseModel2 {
 
+  @TableId(type = IdType.AUTO)
   private Long auditId;
   private Long assetPurchaseId;
   private String assetName;
@@ -19,12 +24,8 @@ public class AssetAudit {
   private Long quantity;
   private String model;
   private String specification;
-  private Date createTime;
-  private String createBy;
-  private Date updateTime;
-  private String updateBy;
   private String opinion;
-  private String delFlag;
+
 
 
 }
