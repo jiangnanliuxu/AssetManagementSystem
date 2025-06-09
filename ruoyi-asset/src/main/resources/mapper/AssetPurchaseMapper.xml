@@ -114,7 +114,8 @@
         asset_name,
         submit_status,
         audit_status,
-        storage_status
+        storage_status,
+        opinion
         FROM
         asset_purchase
         WHERE

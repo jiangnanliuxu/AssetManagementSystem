@@ -23,6 +23,8 @@ public class AssetPurchase extends BaseModel {
   private Long auditStatus;
   @ApiModelProperty("入库状态（0表示未入库，1表示已入库）")
   private Long storageStatus;
+  @ApiModelProperty("审核通过状态（0表示未通过审核，1表示已通过审核）")
+  private Long Opinion;
   @ApiModelProperty("采购价")
   private Double purchasePrice;
   @ApiModelProperty("销售价")

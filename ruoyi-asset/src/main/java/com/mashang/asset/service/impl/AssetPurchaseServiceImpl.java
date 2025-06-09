@@ -83,6 +83,9 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
             if (assetPurchase.getAuditStatus() == 1 || assetPurchase.getStorageStatus() == 1){
                 throw new RuntimeException("采购项【" + assetPurchase.getAssetName() + "】已审核或入库 不能提交");
             }
+            if(assetPurchase.getOpinion() == 1){
+                throw new RuntimeException("采购项【"+ assetPurchase.getAssetName() + "】未通过审核，不能提交");
+            }
         }
 
         return assetPurchaseMapper.batchUpdateSubmitStatus(assetPurchaseIds, 1L);
