@@ -14,7 +14,7 @@ public class AssetAuditCreateParameter {
     @NotNull(message = "采购id不能为空")
     private Long assetPurchaseId;
     @ApiModelProperty("审核意见（2审核通过、3审核退回）")
-    private String opinion;
+    private Long opinion;
     @ApiModelProperty("审核状态（0表示未审核，1表示已审核）")
     private Long auditStatus;
     @ApiModelProperty("入库状态（0-未入库，1-已入库）")
