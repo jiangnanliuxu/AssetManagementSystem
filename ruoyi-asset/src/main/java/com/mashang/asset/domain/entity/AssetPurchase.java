@@ -6,13 +6,14 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.mashang.asset.domain.model.BaseModel;
+import com.mashang.asset.domain.model.BaseModel2;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
-public class AssetPurchase extends BaseModel {
+public class AssetPurchase extends BaseModel2 {
   @TableId(type = IdType.AUTO)
   private Long assetPurchaseId;
   @ApiModelProperty("资产名称")
