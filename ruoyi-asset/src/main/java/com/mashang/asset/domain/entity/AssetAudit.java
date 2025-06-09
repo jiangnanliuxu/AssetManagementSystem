@@ -25,6 +25,7 @@ public class AssetAudit extends BaseModel2 {
   private String model;
   private String specification;
   private String opinion;
+  private Long reviewId;
 
 
 

@@ -107,4 +107,6 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
     }
 
+
+
 }
