@@ -26,16 +26,16 @@ public class AssetPurchaseAddParameter {
     private String quality;
     @ApiModelProperty("使用范围")
     private String usableRange;
-    @ApiModelProperty("默认仓库")
-    private String defaultRepository;
+    @ApiModelProperty("仓库ID（关联asset_warehouse表）")
+    private Long warehouseId;
     @ApiModelProperty("采购价")
     private Double purchasePrice;
     @ApiModelProperty("销售价")
     private Double salePrice;
     @ApiModelProperty("供应商ID")
     private Long supplierId;
-    @ApiModelProperty("计量单位")
-    private String measuringUnit;
+    @ApiModelProperty("计量单位ID（关联asset_unit表）")
+    private Long unitId;
     @ApiModelProperty("包装单位")
     private String packingUnit;
     @ApiModelProperty("采购原因")

@@ -30,7 +30,7 @@ public class MsTableDataVo implements Serializable{
         @ApiModelProperty("消息内容")
         private String msg;
 
-        public MsTableDataVo(List<AssetPurchaseListParameter> msTablePageVos, int total) {
+        public MsTableDataVo(List<AssetPurchaseListParameter> msTablePageVos, Long total) {
             this.total = total;
             this.rows = msTablePageVos;
         }

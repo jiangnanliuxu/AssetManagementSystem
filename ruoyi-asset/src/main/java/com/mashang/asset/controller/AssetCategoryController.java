@@ -116,13 +116,12 @@ public class AssetCategoryController extends BaseController {
         return R.ok(AssetWarehouseMapping.INSTANCE.toNames(assetWarehouseService.list()));
     }
 
-    @ApiOperation("导入供应商信息")
+    @ApiOperation("获取供应商信息列表")
     @GetMapping("/page")
-    public AssetPurchaseSupplierListParameter page(@ApiParam(value = "供应商名称")String supplierName){
+    public List<AssetPurchaseSupplierListParameter> getSuppliers(@ApiParam(value = "供应商名称列表", allowMultiple = true)
+                                                                 @RequestParam List<String> supplierName) {
 
-        AssetPurchaseSupplierListParameter page = assetPurchaseService.page(supplierName);
-        return page;
-
+        return assetPurchaseService.page(supplierName);
     }
 
 

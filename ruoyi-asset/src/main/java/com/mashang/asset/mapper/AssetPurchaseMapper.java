@@ -16,10 +16,11 @@ import java.util.List;
 @Repository
 public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
 
+    //新增资产信息
     int insertPurchase(List<AssetPurchaseAddParameter> assetPurchaseAddParameter);
 
     //导入供应商信息
-    AssetPurchaseSupplierListParameter page(@Param("supplierName")String supplierName);
+    List<AssetPurchaseSupplierListParameter> page(List<String> supplierNames);
 
     //分页查询资产信息
     List<AssetPurchaseListParameter> toPage(@Param("assetName")String assetName);

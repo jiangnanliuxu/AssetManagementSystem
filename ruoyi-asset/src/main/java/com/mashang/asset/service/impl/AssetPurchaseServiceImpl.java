@@ -33,18 +33,24 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
         LambdaQueryWrapper<AssetPurchase> qw = new LambdaQueryWrapper<>();
         qw.eq(AssetPurchase::getAssetName,addParameter.getAssetName());
         if(assetPurchaseMapper.exists(qw)){
-            throw new SecurityException("采购名称已存在");
+            throw new RuntimeException("采购名称已存在");
+        }
+        if (addParameter.getWarehouseId() == null) {
+            throw new RuntimeException("仓库ID不能为空");
+        }
+        if (addParameter.getUnitId() == null) {
+            throw new RuntimeException("单位ID不能为空");
         }
         AssetPurchase assetPurchase = new AssetPurchase();
         BeanUtils.copyProperties(addParameter,assetPurchase);
         return assetPurchaseMapper.insert(assetPurchase);
     }
 
+    //导入供应商
     @Override
-    public AssetPurchaseSupplierListParameter page(String supplierName) {
+    public List<AssetPurchaseSupplierListParameter>  page(List<String> supplierName) {
 
-        AssetPurchaseSupplierListParameter pageVo =assetPurchaseMapper.page(supplierName);
-        return pageVo;
+        return assetPurchaseMapper.page(supplierName);
 
     }
 
@@ -91,6 +97,7 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
         return assetPurchaseMapper.batchUpdateSubmitStatus(assetPurchaseIds, 1L);
     }
 
+    // 5.2.4 资产入库
     @Override
     public int toStorage(Long assetPurchaseId) {
 

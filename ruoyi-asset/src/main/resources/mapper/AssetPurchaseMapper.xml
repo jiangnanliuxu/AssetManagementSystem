@@ -6,20 +6,42 @@
     <insert id="insertPurchase">
         INSERT INTO asset_purchase
         (
-            asset_name, purchase_price, sale_price,
-            purchase_quantity, available_quantity, model, specification, category, size, weight, volume,
-            material, purpose, warehouse_name, supplier_id
+        asset_name,
+        purchase_price,
+        sale_price,
+        purchase_quantity,
+        available_quantity,
+        model,
+        specification,
+        category,
+        size,
+        material,
+        purpose,
+        warehouse_id,
+        unit_id,
+        supplier_id,
+        packing_unit,
+        purchase_reason
         )
         VALUES
-           <foreach collection="list" item="asset_purchase" index="index" separator=",">
-               (
-               #{assetName}, 0,0,0,
-               #{purchasePrice}, #{salePrice},
-               #{purchaseQuantity}, #{availableQuantity}, #{model}, #{specification}, #{category}, #{size}, #{weight}, #{volume},
-               #{material}, #{purpose}, #{warehouseName}, #{supplierId}
-               )
-           </foreach>
-
+        (
+        #{assetName},
+        #{purchasePrice},
+        #{salePrice},
+        #{purchaseQuantity},
+        #{availableQuantity},
+        #{model},
+        #{specification},
+        #{category},
+        #{size},
+        #{material},
+        #{purpose},
+        #{warehouseId},
+        #{unitId},
+        #{supplierId},
+        #{packingUnit},
+        #{purchaseReason}
+        )
     </insert>
 
     <!-- 5.2.2 查询供应商 -->

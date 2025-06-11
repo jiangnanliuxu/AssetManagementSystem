@@ -11,13 +11,14 @@ import java.util.List;
 
 public interface IAssetPurchaseService extends IService<AssetPurchase> {
 
+    //新增资产采购
     int addAssetPurchase(AssetPurchaseAddParameter assetPurchaseAddParameter);
-
-    AssetPurchaseSupplierListParameter page(String supplierName);
-
+    //导入供应商信息
+    List<AssetPurchaseSupplierListParameter>  page(List<String> supplierName);
+    //分页查询资产信息
     Page<AssetPurchaseListParameter> toPage(String assetName,Integer pageNum,Integer pageSize);
-
+    //提交审核信息
     int submitForReview(List<Long> assetPurchaseId);
-
+    //资产入库信息
     int toStorage(Long assetPurchaseId);
 }

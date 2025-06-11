@@ -50,13 +50,12 @@ public class AssetPurchaseController extends BaseController {
 
     }
 
-    @ApiOperation("导入供应商信息")
+    @ApiOperation("获取供应商信息列表")
     @GetMapping("/page")
-    public AssetPurchaseSupplierListParameter page(@ApiParam(value = "供应商名称")String supplierName){
+    public List<AssetPurchaseSupplierListParameter> getSuppliers(@ApiParam(value = "供应商名称列表", allowMultiple = true)
+                                                                     @RequestParam List<String> supplierName) {
 
-        AssetPurchaseSupplierListParameter page = assetPurchaseService.page(supplierName);
-        return page;
-
+        return assetPurchaseService.page(supplierName);
     }
 
     @ApiOperation("根据资产名称查询资产信息")
@@ -66,7 +65,7 @@ public class AssetPurchaseController extends BaseController {
                               @ApiParam(value = "单页最大容量")Integer pageSize){
 
         Page<AssetPurchaseListParameter> page =assetPurchaseService.toPage(assetName,pageNum,pageSize);
-        return new MsTableDataVo(page.getRecords(), (int) page.getTotal());
+        return new MsTableDataVo(page.getRecords(),page.getTotal());
 
     }
 
