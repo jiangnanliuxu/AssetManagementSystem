@@ -1,21 +1,30 @@
 package com.mashang.asset.domain.parameter;
 
 import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiParam;
 import lombok.Data;
+
+import javax.validation.constraints.NotNull;
+
 @ApiModel("资产供应商新增参数")
 @Data
 public class AssetSupplierAddParameter {
-    @ApiParam("供应商名称")
+    @ApiModelProperty("供应商名称")
+    @NotNull(message = "供应商名称不能为空")
     private String supplierName;
-    @ApiParam("供应商类型")
+    @ApiModelProperty("供应商类型")
+    @NotNull(message = "供应商类型不能为空")
     private String type;
-    @ApiParam("供应商地址")
+    @ApiModelProperty("供应商地址")
+    @NotNull(message = "供应商地址不能为空")
     private String address;
-    @ApiParam("供应商电话")
+    @ApiModelProperty("供应商电话")
+    @NotNull(message = "供应商电话不能为空")
     private String phone;
-    @ApiParam("供应商状态")
+    @ApiModelProperty("供应商状态")
+    @NotNull(message = "供应商状态不能为空")
     private Long status;
-    @ApiParam("备注")
+    @ApiModelProperty("备注")
     private String remark;
 }
