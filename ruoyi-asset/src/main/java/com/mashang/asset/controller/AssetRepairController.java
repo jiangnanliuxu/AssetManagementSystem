@@ -3,6 +3,7 @@ package com.mashang.asset.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.mashang.asset.domain.entity.AssetRepair;
 import com.mashang.asset.domain.entity.AssetSupplier;
+import com.mashang.asset.domain.vo.AssetRepairDetailVo;
 import com.mashang.asset.domain.vo.AssetRepairLIstVo;
 import com.mashang.asset.mapping.AssetRepairMapping;
 import com.mashang.asset.service.IAssetRepairService;
@@ -38,7 +39,7 @@ public class AssetRepairController extends BaseController {
 
     @ApiOperation("资产维修信息详细")
     @GetMapping("/detail/{repairId}")
-    public R assetRepairDetail(@PathVariable Long repairId){
+    public R<AssetRepairDetailVo> assetRepairDetail(@PathVariable Long repairId){
         return R.ok(AssetRepairMapping.INSTANCE.toAssetRepairDetailVo(assetRepairService.getById(repairId)));
     }
     @ApiOperation("资产维修数据导出")

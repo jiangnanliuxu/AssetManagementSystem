@@ -16,5 +16,5 @@ public class AssetDetailBandParameter {
     private List<Long> detailIds;
     @ApiModelProperty("领用人")
     @NotNull(message = "领用人不能为空")
-    private String user;
+    private String userId;
 }

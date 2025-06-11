@@ -14,8 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import static com.ruoyi.common.constant.Constants.ASSET_CATEGORY_OUTBOUND;
-import static com.ruoyi.common.constant.Constants.ASSET_ID_PREFIX;
+import static com.ruoyi.common.constant.Constants.*;
 
 @Service
 public class AssetDetailServiceImpl extends ServiceImpl<AssetDetailMapper, AssetDetail>
@@ -36,7 +35,12 @@ public class AssetDetailServiceImpl extends ServiceImpl<AssetDetailMapper, Asset
         AssetRepair  assetRepair = new AssetRepair();
         assetRepair.setAssetId(ASSET_ID_PREFIX+DateUtils.getDate()+ SecurityUtils.getUsername());
         assetRepair.setAssetName(assetDetail.getAssetName());
-        assetRepair.setAssetCategory(ASSET_CATEGORY_OUTBOUND);
+
+        if (assetDetail.getOutboundStatus().equals(ASSET_OUTBOUND_YES)) {
+            assetRepair.setAssetCategory(ASSET_CATEGORY_OUTBOUND);
+        }
+
+
         assetRepair.setAssetPurchaseId(assetDetail.getAssetPurchaseId());
         assetRepair.setAssetWarehouse(
                 assetPurchaseMapper.selectById(assetDetail.getAssetPurchaseId()).getDefaultRepository());
