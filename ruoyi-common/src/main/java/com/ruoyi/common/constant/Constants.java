@@ -135,7 +135,14 @@ public class Constants
      * 资产供应商已经绑定产品，需先删除产品
      */
     public static final String WARNING_SUPPLIER_DELETE = "资产供应商已经绑定产品，需先删除产品";
-
+    /**
+     * 资产id前缀
+     */
+    public static final String ASSET_ID_PREFIX = "BZ";
+    /**
+     * 资产出库方式
+     */
+    public static final String ASSET_CATEGORY_OUTBOUND = "按人出库";
     /**
      * 用户头像
      */

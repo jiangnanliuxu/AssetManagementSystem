@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import static com.ruoyi.common.constant.Constants.ASSET_CATEGORY_OUTBOUND;
 import static com.ruoyi.common.constant.Constants.ASSET_OUTBOUND_YES;
 
 @Api(tags = "资产详情")
@@ -55,14 +56,21 @@ public class AssetDetailController extends BaseController {
             queryWrapper.eq(AssetDetail::getOutboundStatus,ASSET_OUTBOUND_YES);
             if (StringUtils.isNotEmpty(assetDetailService.list(queryWrapper))){
                 AssetDetail one = assetDetailService.getOne(queryWrapper);
-                return R.fail(one.getAssetName()+"已经被"+one.getUser()+"出库,请勿重复出库");
+                return R.fail(one.getAssetName()+"已经被"+one.getUserId()+"出库,请勿重复出库");
             }
         }
         for (Long detailId : parameter.getDetailIds()) {
             AssetDetail byId = assetDetailService.getById(detailId);
             byId.setOutboundStatus(ASSET_OUTBOUND_YES);
-            byId.setUser(parameter.getUser());
+            byId.setUserId(parameter.getUserId());
             assetDetailService.updateById(byId);
+            LambdaQueryWrapper<AssetRepair> wrapper = new LambdaQueryWrapper<>();
+            wrapper.eq(AssetRepair::getAssetPurchaseId,byId.getAssetPurchaseId());
+            AssetRepair repair = assetRepairService.getOne(wrapper);
+            if (repair != null) {
+                repair.setAssetCategory(ASSET_CATEGORY_OUTBOUND);
+                assetRepairService.updateById(repair);
+            }
         }
         return R.ok();
     }

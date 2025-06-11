@@ -38,7 +38,7 @@ public class AssetAuditServiceImpl extends ServiceImpl<AssetAuditMapper, AssetAu
         AssetPurchase assetPurchase1 = assetPurchaseMapper.selectById(assetAuditCreateParameter.getAssetPurchaseId());
         assetPurchase1.setAuditStatus(assetAuditCreateParameter.getAuditStatus());
         assetPurchase1.setStorageStatus(assetAuditCreateParameter.getStorageStatus());
-        assetPurchase1.setDelFlag(assetAuditCreateParameter.getOpinion()); //审核结果
+        assetPurchase1.setOpinion(assetAuditCreateParameter.getOpinion()); //审核结果
 //        if (assetAuditCreateParameter.getOpinion() == "1"){
 //            assetPurchase1.setStorageStatus(0L);
 //        }
