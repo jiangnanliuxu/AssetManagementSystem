@@ -9,6 +9,7 @@ import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
+import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
 import com.mashang.asset.domain.query.PurchaseStatus;
 import com.mashang.asset.mapper.AssetPurchaseMapper;
 import com.mashang.asset.service.IAssetPurchaseService;
@@ -52,6 +53,11 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
         return assetPurchaseMapper.page(supplierName);
 
+    }
+
+    @Override
+    public List<AssetWarehouseUnitListParameter> pageName(List<String> unitName, List<String> warehouseName) {
+        return assetPurchaseMapper.pageName(unitName,warehouseName);
     }
 
     @Override

@@ -6,6 +6,7 @@ import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
+import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
 import com.mashang.asset.domain.query.PurchaseStatus;
 import io.lettuce.core.dynamic.annotation.Param;
 import org.apache.ibatis.annotations.Select;
@@ -21,6 +22,9 @@ public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
 
     //导入供应商信息
     List<AssetPurchaseSupplierListParameter> page(List<String> supplierNames);
+
+    //查询计量单位和仓库名称列表
+    List<AssetWarehouseUnitListParameter> pageName(List<String> unitName,List<String> warehouseName);
 
     //分页查询资产信息
     List<AssetPurchaseListParameter> toPage(@Param("assetName")String assetName);

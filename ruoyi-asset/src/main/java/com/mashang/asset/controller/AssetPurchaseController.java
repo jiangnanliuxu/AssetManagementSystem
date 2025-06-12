@@ -10,6 +10,7 @@ import com.mashang.asset.domain.entity.AssetWarehouse;
 import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
+import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
 import com.mashang.asset.domain.query.SubmitRequest;
 import com.mashang.asset.domain.vo.MsTableDataVo;
 import com.mashang.asset.mapping.AssetPurchaseMapping;
@@ -56,6 +57,16 @@ public class AssetPurchaseController extends BaseController {
                                                                      @RequestParam List<String> supplierName) {
 
         return assetPurchaseService.page(supplierName);
+    }
+
+    @ApiOperation("获取仓库以及计量单位名称列表")
+    @GetMapping("/pageName")
+    public List<AssetWarehouseUnitListParameter> getName(@ApiParam(value = "计量单位名称", allowMultiple = true)
+                                                         @RequestParam List<String> unitName,
+                                                         @ApiParam(value = "仓库名称",allowMultiple = true)
+                                                         @RequestParam List<String> warehouseName) {
+
+        return assetPurchaseService.pageName(unitName,warehouseName);
     }
 
     @ApiOperation("根据资产名称查询资产信息")
@@ -157,5 +168,7 @@ public class AssetPurchaseController extends BaseController {
         return util.exportExcel(list,"采购数据");
 
     }
+
+
 
 }
