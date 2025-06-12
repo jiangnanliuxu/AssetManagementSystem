@@ -12,6 +12,7 @@ import com.mashang.asset.domain.entity.AssetUnit;
 import com.mashang.asset.domain.parameter.AssetCategoryAddParameter;
 import com.mashang.asset.domain.parameter.AssetCategoryUpdateParameter;
 import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
+import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
 import com.mashang.asset.domain.vo.AssetCategoryListVo;
 import com.mashang.asset.mapper.AssetCategoryMapper;
 import com.mashang.asset.mapping.AssetCategoryMapping;
@@ -26,6 +27,7 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.PageQuery;
 import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.utils.DictUtils;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -57,6 +59,11 @@ public class AssetCategoryController extends BaseController {
     @ApiOperation("资产品类添加")
     @PostMapping("/add")
     public R addCategory(@RequestBody @Validated AssetCategoryAddParameter  assetCategoryAddParameter){
+        // 校验status是否为0和1
+        if (!assetCategoryAddParameter.getStatus().equals("0")
+                && !assetCategoryAddParameter.getStatus().equals("1")){
+            throw new IllegalArgumentException("添加异常，状态只能选择（0-正常,1-停用）");
+        }
         return toResult(assetCategoryService.save(AssetCategoryMapping.INSTANCE.toAdd(assetCategoryAddParameter)));
     }
 
@@ -78,6 +85,10 @@ public class AssetCategoryController extends BaseController {
     @ApiOperation("资产品类编辑")
     @PutMapping
     public R updateCategory(@RequestBody @Validated AssetCategoryUpdateParameter assetCategoryUpdateParameter){
+        if (!assetCategoryUpdateParameter.getStatus().equals("0")
+                && !assetCategoryUpdateParameter.getStatus().equals("1")){
+            throw new IllegalArgumentException("修改异常，状态只能选择（0-正常,1-停用）");
+        }
         return toResult(assetCategoryService.updateById(AssetCategoryMapping.INSTANCE.toUpdate(assetCategoryUpdateParameter)));
     }
 
@@ -98,32 +109,32 @@ public class AssetCategoryController extends BaseController {
         return util.exportExcel(list, "资产品类信息数据");
     }
 
-    @ApiOperation("查询资产单位名称")
+    @ApiOperation("获取资产单位名称")
     @GetMapping("/unames")
     public R selectUnitNames(){
         return R.ok(AssetUnitMapping.INSTANCE.toName(assetUnitService.list()));
     }
 
-    @ApiOperation("查询资产品类状态")
+    @ApiOperation("获取资产品类状态")
     @GetMapping("/status")
-    public R selectCategoryStatus(){
-        return R.ok(AssetCategoryMapping.INSTANCE.toStatus(assetCategoryService.list()));
+    public AjaxResult getStatusDict(){
+        return success(DictUtils.getDictCache("sys_job_status"));
     }
 
-    @ApiOperation("查询仓库名称")
+    @ApiOperation("获取仓库名称")
     @GetMapping("/wnames")
     public R selectWarehouseNames(){
         return R.ok(AssetWarehouseMapping.INSTANCE.toNames(assetWarehouseService.list()));
     }
 
-    @ApiOperation("获取供应商信息列表")
-    @GetMapping("/page")
-    public List<AssetPurchaseSupplierListParameter> getSuppliers(@ApiParam(value = "供应商名称列表", allowMultiple = true)
-                                                                 @RequestParam List<String> supplierName) {
+    @ApiOperation("获取仓库以及计量单位名称列表")
+    @GetMapping("/pageName")
+    public List<AssetWarehouseUnitListParameter> getName(@ApiParam(value = "计量单位名称", allowMultiple = true)
+                                                         @RequestParam List<String> unitName,
+                                                         @ApiParam(value = "仓库名称",allowMultiple = true)
+                                                         @RequestParam List<String> warehouseName) {
 
-        return assetPurchaseService.page(supplierName);
+        return assetPurchaseService.pageName(unitName,warehouseName);
     }
-
-
 
 }

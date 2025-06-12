@@ -113,11 +113,15 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
             throw new RuntimeException("采购记录不存在");
         }
         if (status.getAuditStatus() != 1){
+            throw new RuntimeException("只有已审核的记录才能入库");
+        }
+        if (status.getOpinion() != 0){
             throw new RuntimeException("只有审核通过的记录才能入库");
         }
         if (status.getStorageStatus() == 1){
             throw new RuntimeException("该资产已入库，请勿重复入库");
         }
+
         int result = assetPurchaseMapper.updateStorageStatus(assetPurchaseId);
         return result;
 

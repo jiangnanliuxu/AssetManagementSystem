@@ -21,6 +21,6 @@ public class AssetUnitUpdateParameter {
     @ApiModelProperty("资产单位编辑备注")
     private String remark;
     @ApiModelProperty("资产单位状态")
-    private Long status;
+    private String status;
 
 }

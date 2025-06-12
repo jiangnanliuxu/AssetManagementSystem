@@ -19,7 +19,7 @@ public class AssetUnit extends BaseModel {
   @Excel(name = "单位名称")
   private String unitName;
   @Excel(name = "单位状态")
-  private Long status;
+  private String status;
 
 
 
