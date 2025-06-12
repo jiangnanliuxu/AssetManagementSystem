@@ -7,10 +7,8 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.entity.AssetWarehouse;
-import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
-import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
+import com.mashang.asset.domain.parameter.*;
+import com.mashang.asset.domain.query.AssetStorageQuery;
 import com.mashang.asset.domain.query.SubmitRequest;
 import com.mashang.asset.domain.vo.MsTableDataVo;
 import com.mashang.asset.mapping.AssetPurchaseMapping;
@@ -30,6 +28,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import javax.xml.transform.Result;
 import java.util.ArrayList;
 import java.util.List;
@@ -95,20 +94,45 @@ public class AssetPurchaseController extends BaseController {
 
     @ApiOperation("资产入库")
     @PostMapping("/storage/{assetPurchaseId}")
-    public R updateStorage(@PathVariable Long assetPurchaseId){
+    public R updateStorage(
+            @PathVariable("assetPurchaseId") Long assetPurchaseId,
+            @Valid @RequestBody AssetStorageQuery request) {
 
-        try{
-            int result = assetPurchaseService.toStorage(assetPurchaseId);
+        AssetStorageInfo storageInfo = new AssetStorageInfo();
+        storageInfo.setAssetPurchaseId(assetPurchaseId);
+        storageInfo.setStorageQuantity(request.getStorageQuantity());
+        storageInfo.setPurchasePrice(request.getPurchasePrice());
+        storageInfo.setPurchaseDate(request.getPurchaseDate());
+        storageInfo.setWarehouseId(request.getWarehouseId());
 
-            if (result > 0 ){
-                return R.ok("入库操作成功");
-            }else {
-                return R.fail("入库失败");
-            }
-        } catch (RuntimeException e){
+        try {
+            int result = assetPurchaseService.toStorage(storageInfo);
+            return result > 0 ? R.ok("入库操作成功") : R.fail("入库失败");
+        } catch (RuntimeException e) {
             return R.fail(e.getMessage());
         }
+    }
 
+    @ApiOperation("提交资产")
+    @PostMapping("/submit/{assetPurchaseId}")
+    public R submitAsset(@PathVariable Long assetPurchaseId) {
+        try {
+            int result = assetPurchaseService.submitAsset(assetPurchaseId);
+            return result > 0 ? R.ok("提交成功") : R.fail("提交失败");
+        } catch (RuntimeException e) {
+            return R.fail(e.getMessage());
+        }
+    }
+
+    @ApiOperation("审核资产")
+    @PostMapping("/audit/{assetPurchaseId}")
+    public R auditAsset(@PathVariable Long assetPurchaseId) {
+        try {
+            int result = assetPurchaseService.auditAsset(assetPurchaseId);
+            return result > 0 ? R.ok("审核通过") : R.fail("审核失败");
+        } catch (RuntimeException e) {
+            return R.fail(e.getMessage());
+        }
     }
     //mybatisPlus实现删除资产采购
     @ApiOperation("删除资产采购记录")

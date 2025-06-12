@@ -3,10 +3,7 @@ package com.mashang.asset.service;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.mashang.asset.domain.entity.AssetPurchase;
-import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
-import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
+import com.mashang.asset.domain.parameter.*;
 
 import java.util.List;
 
@@ -24,5 +21,9 @@ public interface IAssetPurchaseService extends IService<AssetPurchase> {
     //提交审核信息
     int submitForReview(List<Long> assetPurchaseId);
     //资产入库信息
-    int toStorage(Long assetPurchaseId);
+    int toStorage(AssetStorageInfo storageInfo);
+    //检验状态提交
+    int submitAsset(Long assetPurchaseId);
+    //检验状态审核
+    int auditAsset(Long assetPurchaseId);
 }

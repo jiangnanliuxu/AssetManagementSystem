@@ -16,6 +16,10 @@ import java.util.Date;
 public class AssetPurchase extends BaseModel2 {
   @TableId(type = IdType.AUTO)
   private Long assetPurchaseId;
+  @ApiModelProperty("仓库ID")
+  private Long warehouseId;
+  @ApiModelProperty("计量单位ID")
+  private Long unitId;
   @ApiModelProperty("资产名称")
   private String assetName;
   @ApiModelProperty("提交状态（0表示未提交，1表示已提交）")
@@ -32,6 +36,8 @@ public class AssetPurchase extends BaseModel2 {
   private Double salePrice;
   @ApiModelProperty("采购数量")
   private Long purchaseQuantity;
+  @ApiModelProperty("采购日期")
+  private Date purchaseDate;
   @ApiModelProperty("入库数量")
   private Long storageQuantity;
   @ApiModelProperty("分类")

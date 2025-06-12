@@ -144,6 +144,30 @@ public class Constants
      */
     public static final String ASSET_CATEGORY_OUTBOUND = "按人出库";
     /**
+     * 未提交审核
+     */
+    public static final Long SUBMIT_STATUS_NO = 0L;
+    /**
+     * 已提交审核
+     */
+    public static final Long SUBMIT_STATUS_YES = 1L;
+    /**
+     * 未审核
+     */
+    public static final Long AUDIT_STATUS_NO = 0L;
+    /**
+     * 已审核
+     */
+    public static final Long AUDIT_STATUS_YES = 1L;
+    /**
+     * 未入库
+     */
+    public static final Long STORAGE_STATUS_NO = 0L;
+    /**
+     * 已入库
+     */
+    public static final Long STORAGE_STATUS_YES = 1L;
+    /**
      * 用户头像
      */
     public static final String JWT_AVATAR = "avatar";
