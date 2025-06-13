@@ -5,9 +5,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.mashang.asset.domain.entity.AssetDetail;
 import com.mashang.asset.domain.entity.AssetPurchase;
 import com.mashang.asset.domain.parameter.*;
 import com.mashang.asset.domain.query.PurchaseStatus;
+import com.mashang.asset.mapper.AssetDetailMapper;
 import com.mashang.asset.mapper.AssetPurchaseMapper;
 import com.mashang.asset.service.IAssetPurchaseService;
 import org.springframework.beans.BeanUtils;
@@ -24,6 +26,9 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
     @Autowired
     private AssetPurchaseMapper assetPurchaseMapper;
+
+    @Autowired
+    private AssetDetailMapper assetDetailMapper;
 
     // 新增资产采购
     @Override
@@ -102,7 +107,9 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
     // 5.2.4 资产入库
     @Override
+    @Transactional
     public int toStorage(AssetStorageInfo storageInfo) {
+
 
         if (storageInfo.getStorageQuantity() == null || storageInfo.getStorageQuantity() <= 0) {
             throw new RuntimeException("入库数量必须大于0");
@@ -125,6 +132,16 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
         if ("1".equals(status.getStorageStatus())) {
             throw new RuntimeException("该资产已完全入库，请勿重复入库");
         }
+
+        // 详细表单新增
+        AssetDetail assetDetail = new AssetDetail();
+        AssetPurchase assetPurchase = assetPurchaseMapper.selectById(storageInfo.getAssetPurchaseId());
+        assetDetail.setAssetName(assetPurchase.getAssetName());
+        assetDetail.setPurchasePrice(storageInfo.getPurchasePrice());
+        assetDetail.setUnit(assetPurchase.getMeasuringUnit());
+        assetDetail.setPurchaseDate(storageInfo.getPurchaseDate());
+        assetDetail.setAssetPurchaseId(assetPurchase.getAssetPurchaseId());
+        assetDetailMapper.insert(assetDetail);
 
         return assetPurchaseMapper.updateStorageStatus(storageInfo);
     }

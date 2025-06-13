@@ -18,6 +18,7 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.PageQuery;
 import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.lettuce.core.dynamic.annotation.Param;
 import io.swagger.annotations.Api;
@@ -98,12 +99,14 @@ public class AssetPurchaseController extends BaseController {
             @PathVariable("assetPurchaseId") Long assetPurchaseId,
             @Valid @RequestBody AssetStorageQuery request) {
 
+
         AssetStorageInfo storageInfo = new AssetStorageInfo();
         storageInfo.setAssetPurchaseId(assetPurchaseId);
         storageInfo.setStorageQuantity(request.getStorageQuantity());
         storageInfo.setPurchasePrice(request.getPurchasePrice());
         storageInfo.setPurchaseDate(request.getPurchaseDate());
         storageInfo.setWarehouseId(request.getWarehouseId());
+        storageInfo.setUpdateBy(SecurityUtils.getUsername());
 
         try {
             int result = assetPurchaseService.toStorage(storageInfo);

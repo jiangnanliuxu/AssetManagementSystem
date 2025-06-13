@@ -1,5 +1,6 @@
 package com.mashang.asset.domain.parameter;
 
+import com.mashang.asset.domain.model.BaseModel2;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -10,7 +11,7 @@ import java.util.Date;
 
 @Data
 @ApiModel("资产入库信息")
-public class AssetStorageInfo {
+public class AssetStorageInfo  {
 
     @ApiModelProperty(value = "采购项ID列表", required = true)
     @NotEmpty(message = "采购项ID不能为空")
@@ -64,6 +65,9 @@ public class AssetStorageInfo {
     @ApiModelProperty("仓库ID")
     @NotNull(message = "仓库不能为空")
     private Long warehouseId;
+
+    @ApiModelProperty("更新者")
+    private String updateBy;
 
 
 }
