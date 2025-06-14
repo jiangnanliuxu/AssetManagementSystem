@@ -82,23 +82,29 @@
         <result property="unitName" column="unit_name"></result>
         <result property="warehouseName" column="warehouse_name"></result>
     </resultMap>
-
-    <select id="pageName" resultMap="PageName">
+    <!-- 查询仓库名称 -->
+    <select id="pageWarehouseName" resultMap="PageName">
         SELECT
-            t1.unit_id,
             t1.warehouse_id,
             t2.warehouse_id,
-            t2.warehouse_name,
-            t3.unit_id,
-            t3.unit_name
+            t2.warehouse_name
         FROM
             asset_purchase t1
         LEFT JOIN
             asset_warehouse t2
         ON t1.warehouse_id = t2.warehouse_id
+    </select>
+    <!-- 查询计量单位名称 -->
+    <select id="pageUnitName" resultMap="PageName">
+        SELECT
+            t1.unit_id,
+            t2.unit_id,
+            t2.unit_name
+        FROM
+            asset_purchase t1
         LEFT JOIN
-            asset_unit t3
-        ON t1.unit_id = t3.unit_id
+            asset_unit t2
+        ON t1.unit_id = t2.unit_id
     </select>
 
     <!-- 5.2.1 采购列表查询 -->
@@ -137,9 +143,9 @@
     <!-- 5.2.3 批量更新提交状态 -->
     <update id="batchUpdateSubmitStatus">
         UPDATE asset_purchase
-        SET submit_status = #{submitStatus}
+        SET submit_status = #{param2}
         WHERE asset_purchase_id IN
-        <foreach item="id" collection="PurchaseId" open="(" separator="," close=")">
+        <foreach item="id" collection="param1" open="(" separator="," close=")">
             #{id}
         </foreach>
     </update>
@@ -205,6 +211,7 @@
             submit_status,
             audit_status,
             storage_status,
+            opinion,
             purchase_quantity,
             purchase_price,
             measuring_unit,

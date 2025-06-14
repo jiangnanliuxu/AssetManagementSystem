@@ -127,14 +127,20 @@ public class AssetCategoryController extends BaseController {
         return R.ok(AssetWarehouseMapping.INSTANCE.toNames(assetWarehouseService.list()));
     }
 
-    @ApiOperation("获取仓库以及计量单位名称列表")
-    @GetMapping("/pageName")
-    public List<AssetWarehouseUnitListParameter> getName(@ApiParam(value = "计量单位名称", allowMultiple = true)
-                                                         @RequestParam List<String> unitName,
-                                                         @ApiParam(value = "仓库名称",allowMultiple = true)
-                                                         @RequestParam List<String> warehouseName) {
+    @ApiOperation("获取仓库名称列表")
+    @GetMapping("/pageWarehouseName")
+    public List<AssetWarehouseUnitListParameter> getWarehouseName(@ApiParam(value = "仓库名称",allowMultiple = true)
+                                                                  @RequestParam List<String> warehouseName) {
 
-        return assetPurchaseService.pageName(unitName,warehouseName);
+        return assetPurchaseService.pageWarehouseName(warehouseName);
+    }
+
+    @ApiOperation("获取计量单位名称列表")
+    @GetMapping("/pageUnitName")
+    public List<AssetWarehouseUnitListParameter> getUnitName(@ApiParam(value = "计量单位名称", allowMultiple = true)
+                                                             @RequestParam List<String> unitName) {
+
+        return assetPurchaseService.pageUnitName(unitName);
     }
 
 }

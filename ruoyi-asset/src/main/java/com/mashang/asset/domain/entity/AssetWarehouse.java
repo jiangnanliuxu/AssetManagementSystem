@@ -21,6 +21,7 @@ public class AssetWarehouse extends BaseModel {
   private Long status;
   @TableLogic //逻辑删除标识
   private String delFlag;
-
+  private String addressId;
+  private String addressDtl;
 
 }

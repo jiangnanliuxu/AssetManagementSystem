@@ -58,8 +58,13 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
     }
 
     @Override
-    public List<AssetWarehouseUnitListParameter> pageName(List<String> unitName, List<String> warehouseName) {
-        return assetPurchaseMapper.pageName(unitName,warehouseName);
+    public List<AssetWarehouseUnitListParameter> pageWarehouseName(List<String> warehouseName) {
+        return assetPurchaseMapper.pageWarehouseName(warehouseName);
+    }
+
+    @Override
+    public List<AssetWarehouseUnitListParameter> pageUnitName(List<String> unitName) {
+        return assetPurchaseMapper.pageUnitName(unitName);
     }
 
     @Override
@@ -97,8 +102,9 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
             if (assetPurchase.getAuditStatus() == 1 || assetPurchase.getStorageStatus() == 1){
                 throw new RuntimeException("采购项【" + assetPurchase.getAssetName() + "】已审核或入库 不能提交");
             }
-            if(assetPurchase.getOpinion() == 1){
-                throw new RuntimeException("采购项【"+ assetPurchase.getAssetName() + "】未通过审核，不能提交");
+            Long opinion = assetPurchase.getOpinion();
+            if (opinion != null && opinion == 1) {
+                throw new RuntimeException("采购项【" + assetPurchase.getAssetName() + "】未通过审核或审核条件为空值，不能提交");
             }
         }
 
@@ -109,6 +115,7 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
     @Override
     @Transactional
     public int toStorage(AssetStorageInfo storageInfo) {
+
 
 
         if (storageInfo.getStorageQuantity() == null || storageInfo.getStorageQuantity() <= 0) {
@@ -135,6 +142,13 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
         if ("1".equals(status.getStorageStatus())) {
             throw new RuntimeException("该资产已完全入库，请勿重复入库");
+        }
+
+        Long available = status.getPurchaseQuantity() - (status.getStorageQuantity() != null ? status.getStorageQuantity() : 0);
+        if (available < storageInfo.getStorageQuantity()) {
+            throw new RuntimeException(
+                    "入库数量超过剩余可入库数量！最大可入库：" + available + "，本次尝试入库：" + storageInfo.getStorageQuantity()
+            );
         }
 
         // 详细表单新增

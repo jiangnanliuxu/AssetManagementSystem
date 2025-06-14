@@ -10,6 +10,7 @@ import com.mashang.asset.domain.model.BaseModel2;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
+import javax.validation.constraints.NotNull;
 import java.util.Date;
 
 @Data
@@ -64,6 +65,7 @@ public class AssetPurchase extends BaseModel2 {
   private String purchaseReason;
   @TableLogic //逻辑删除标识
   private String delFlag;
+
 
   @TableField(exist = false)
   private AssetSupplier assetSupplier;

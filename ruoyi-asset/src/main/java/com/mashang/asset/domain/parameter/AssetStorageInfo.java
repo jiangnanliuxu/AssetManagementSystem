@@ -58,6 +58,9 @@ public class AssetStorageInfo  {
     @NotNull(message = "采购价格不能为空")
     private Double purchasePrice;
 
+    @ApiModelProperty("采购数量")
+    private Long purchaseQuantity;
+
     @ApiModelProperty("采购日期")
     @NotNull(message = "采购日期不能为空")
     private Date purchaseDate;
@@ -70,7 +73,7 @@ public class AssetStorageInfo  {
     private String updateBy;
 
     @ApiModelProperty("审核通过状态（0表示未通过审核，1表示已通过审核）")
-    private Long Opinion;
+    private String Opinion;
 
 
 }

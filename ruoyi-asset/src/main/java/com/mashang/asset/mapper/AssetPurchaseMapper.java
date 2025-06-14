@@ -20,14 +20,16 @@ public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
     //导入供应商信息
     List<AssetPurchaseSupplierListParameter> page(List<String> supplierNames);
 
-    //查询计量单位和仓库名称列表
-    List<AssetWarehouseUnitListParameter> pageName(List<String> unitName,List<String> warehouseName);
+    //查询仓库名称列表
+    List<AssetWarehouseUnitListParameter> pageWarehouseName(List<String> warehouseName);
+    //查询计量单位名称列表
+    List<AssetWarehouseUnitListParameter> pageUnitName(List<String> unitName);
 
     //分页查询资产信息
     List<AssetPurchaseListParameter> toPage(@Param("assetName")String assetName);
 
     //批量更新提交状态
-    int batchUpdateSubmitStatus(@Param("PurchaseId") List<Long> assetPurchaseId,
+    int batchUpdateSubmitStatus(@Param("purchaseId") List<Long> assetPurchaseId,
                                 @Param("submitStatus") Long submitStatus);
 
     //批量更新提交状态查询

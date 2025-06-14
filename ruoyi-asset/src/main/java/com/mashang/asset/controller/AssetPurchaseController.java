@@ -59,14 +59,20 @@ public class AssetPurchaseController extends BaseController {
         return assetPurchaseService.page(supplierName);
     }
 
-    @ApiOperation("获取仓库以及计量单位名称列表")
-    @GetMapping("/pageName")
-    public List<AssetWarehouseUnitListParameter> getName(@ApiParam(value = "计量单位名称", allowMultiple = true)
-                                                         @RequestParam List<String> unitName,
-                                                         @ApiParam(value = "仓库名称",allowMultiple = true)
+    @ApiOperation("获取仓库名称列表")
+    @GetMapping("/pageWarehouseName")
+    public List<AssetWarehouseUnitListParameter> getWarehouseName(@ApiParam(value = "仓库名称",allowMultiple = true)
                                                          @RequestParam List<String> warehouseName) {
 
-        return assetPurchaseService.pageName(unitName,warehouseName);
+        return assetPurchaseService.pageWarehouseName(warehouseName);
+    }
+
+    @ApiOperation("获取计量单位名称列表")
+    @GetMapping("/pageUnitName")
+    public List<AssetWarehouseUnitListParameter> getUnitName(@ApiParam(value = "计量单位名称", allowMultiple = true)
+                                                             @RequestParam List<String> unitName) {
+
+        return assetPurchaseService.pageUnitName(unitName);
     }
 
     @ApiOperation("根据资产名称查询资产信息")
@@ -76,7 +82,10 @@ public class AssetPurchaseController extends BaseController {
                               @ApiParam(value = "单页最大容量")Integer pageSize){
 
         Page<AssetPurchaseListParameter> page =assetPurchaseService.toPage(assetName,pageNum,pageSize);
-        return new MsTableDataVo(page.getRecords(),page.getTotal());
+
+        MsTableDataVo vo = new MsTableDataVo(page.getRecords(),page.getTotal());
+        vo.setMsg("查询成功");
+        return vo;
 
     }
 
@@ -94,14 +103,12 @@ public class AssetPurchaseController extends BaseController {
     }
 
     @ApiOperation("资产入库")
-    @PostMapping("/storage/{assetPurchaseId}")
-    public R updateStorage(
-            @PathVariable("assetPurchaseId") Long assetPurchaseId,
-            @Valid @RequestBody AssetStorageQuery request) {
+    @PostMapping("/storage")
+    public R updateStorage(@Valid @RequestBody AssetStorageQuery request) {
 
 
         AssetStorageInfo storageInfo = new AssetStorageInfo();
-        storageInfo.setAssetPurchaseId(assetPurchaseId);
+        storageInfo.setAssetPurchaseId(request.getAssetPurchaseId());
         storageInfo.setStorageQuantity(request.getStorageQuantity());
         storageInfo.setPurchasePrice(request.getPurchasePrice());
         storageInfo.setPurchaseDate(request.getPurchaseDate());
@@ -159,7 +166,8 @@ public class AssetPurchaseController extends BaseController {
 
         //返回结果
         if (!cannotDeleteIds.isEmpty()) {
-            return R.ok("部分删除成功，以下记录不可删除: " + cannotDeleteIds);
+            String reason = "存在已审核/已入库的记录";
+            return R.ok("部分删除成功，以下记录因" + reason + "不可删除: " + cannotDeleteIds);
         }
         return R.ok("成功删除 " + canDeleteIds.size() + " 条记录");
     }
