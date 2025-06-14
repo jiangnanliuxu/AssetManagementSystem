@@ -22,6 +22,10 @@ public class AssetSupplier extends BaseModel {
   private String type;
   @Excel(name = "供应商地址")
   private String address;
+  @Excel(name = "供应商地址ID")
+  private Long addressId;
+  @Excel(name = "供应商地址详情")
+  private String addressDtl;
   @Excel(name = "供应商电话")
   private String phone;
   @Excel(name = "供应商状态" ,readConverterExp = "状态（1: 正常, 0: 异常）")
