@@ -16,6 +16,10 @@ public class AssetSupplierDetailVo {
     private String type;
     @ApiModelProperty("供应商地址")
     private String address;
+    @ApiModelProperty("供应商地址ID")
+    private Long addressId;
+    @ApiModelProperty("供应商地址详情")
+    private String addressDtl;
     @ApiModelProperty("供应商电话")
     private String phone;
     @ApiModelProperty("供应商状态")

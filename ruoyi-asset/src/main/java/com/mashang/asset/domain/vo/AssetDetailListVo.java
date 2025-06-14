@@ -1,6 +1,7 @@
 package com.mashang.asset.domain.vo;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import io.swagger.annotations.ApiParam;
@@ -19,6 +20,7 @@ public class AssetDetailListVo {
   @ApiModelProperty("计量单位")
   private String unit;
   @ApiModelProperty("采购日期")
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
   private Date purchaseDate;
   @ApiModelProperty("出库情况（0-未出库，1-已出库）")
   private Long outboundStatus;

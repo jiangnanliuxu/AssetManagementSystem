@@ -31,7 +31,7 @@ public class AssetDetail  extends BaseModel2 {
   @Excel(name = "资产状态",readConverterExp = "（1-正常，0-异常）")
   private Long assetStatus;
   @Excel(name = "领用人")
-  private String userId;
+  private Long userId;
   @Excel(name = "资产采购ID")
   private Long assetPurchaseId;
 }
