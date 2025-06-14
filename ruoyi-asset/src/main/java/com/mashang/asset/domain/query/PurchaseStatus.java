@@ -17,6 +17,8 @@ public class PurchaseStatus {
     private Integer storageStatus;
     @ApiModelProperty("审核状态（0表示未审核，1表示已审核）")
     private Long auditStatus;
+    @ApiModelProperty("审核意见（0审核通过、1审核退回）")
+    private Long opinion;
 
 
 }

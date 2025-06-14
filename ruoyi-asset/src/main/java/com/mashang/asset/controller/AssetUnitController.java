@@ -16,6 +16,7 @@ import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
 import com.ruoyi.common.core.page.PageQuery;
 import com.ruoyi.common.core.page.TableDataInfo;
+import com.ruoyi.common.utils.DictUtils;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -53,20 +54,27 @@ public class AssetUnitController extends BaseController {
     @ApiOperation("资产单位添加功能")
     @PostMapping("/create")
     public R createUnit(@RequestBody @Validated AssetUnitCreateParameter assetUnitCreateParameter){
+        if (!assetUnitCreateParameter.getStatus().equals("0")
+                && !assetUnitCreateParameter.getStatus().equals("1")){
+            throw new IllegalArgumentException("添加异常，状态只能选择（0-正常,1-停用）");
+        }
         return toResult(assetUnitService.save(AssetUnitMapping.INSTANCE.toCreate(assetUnitCreateParameter)));
     }
 
     @ApiOperation("资产单位编辑功能")
     @PutMapping
     public R updateUnit(@RequestBody @Validated AssetUnitUpdateParameter assetUnitUpdateParameter){
+        if (!assetUnitUpdateParameter.getStatus().equals("0")
+                && !assetUnitUpdateParameter.getStatus().equals("1")){
+            throw new IllegalArgumentException("修改异常，状态只能选择（0-正常,1-停用）");
+        }
         return toResult(assetUnitService.updateById(AssetUnitMapping.INSTANCE.toUpdate(assetUnitUpdateParameter)));
     }
 
-
-    @ApiOperation("查询资产单位状态")
+    @ApiOperation("获取资产单位状态")
     @GetMapping("/status")
-    public R selectUnitStatus(){
-        return R.ok(AssetUnitMapping.INSTANCE.toStatus(assetUnitService.list()));
+    public AjaxResult getStatusDict(){
+        return success(DictUtils.getDictCache("sys_job_status"));
     }
 
     @ApiOperation("批量删除单位")
