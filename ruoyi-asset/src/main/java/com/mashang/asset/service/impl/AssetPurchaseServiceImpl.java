@@ -126,6 +126,10 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
         }
 
         if (!"1".equals(status.getAuditStatus())) {
+            throw new RuntimeException("只有已审核的记录才能入库");
+        }
+
+        if (!"1".equals(status.getOpinion())) {
             throw new RuntimeException("只有审核通过的记录才能入库");
         }
 

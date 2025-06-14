@@ -69,5 +69,8 @@ public class AssetStorageInfo  {
     @ApiModelProperty("更新者")
     private String updateBy;
 
+    @ApiModelProperty("审核通过状态（0表示未通过审核，1表示已通过审核）")
+    private Long Opinion;
+
 
 }
