@@ -5,12 +5,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.mashang.asset.domain.entity.AssetDetail;
 import com.mashang.asset.domain.entity.AssetPurchase;
-import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
-import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
+import com.mashang.asset.domain.parameter.*;
 import com.mashang.asset.domain.query.PurchaseStatus;
+import com.mashang.asset.mapper.AssetDetailMapper;
 import com.mashang.asset.mapper.AssetPurchaseMapper;
 import com.mashang.asset.service.IAssetPurchaseService;
 import org.springframework.beans.BeanUtils;
@@ -27,6 +26,9 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
     @Autowired
     private AssetPurchaseMapper assetPurchaseMapper;
+
+    @Autowired
+    private AssetDetailMapper assetDetailMapper;
 
     // 新增资产采购
     @Override
@@ -105,28 +107,79 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
     // 5.2.4 资产入库
     @Override
-    public int toStorage(Long assetPurchaseId) {
+    @Transactional
+    public int toStorage(AssetStorageInfo storageInfo) {
 
-        PurchaseStatus status = assetPurchaseMapper.selectStatusById(assetPurchaseId);
 
-        if (status == null){
-            throw new RuntimeException("采购记录不存在");
+        if (storageInfo.getStorageQuantity() == null || storageInfo.getStorageQuantity() <= 0) {
+            throw new RuntimeException("入库数量必须大于0");
         }
-        if (status.getAuditStatus() != 1){
-            throw new RuntimeException("只有已审核的记录才能入库");
+        if (storageInfo.getAssetPurchaseId() == null) {
+            throw new RuntimeException("采购ID不能为空");
         }
-        if (status.getOpinion() != 0){
+
+
+        AssetStorageInfo status = assetPurchaseMapper.selectStatusById(storageInfo.getAssetPurchaseId());
+
+        if (!"1".equals(status.getSubmitStatus())) {
+            throw new RuntimeException("资产未提交，无法入库");
+        }
+
+        if (!"1".equals(status.getAuditStatus())) {
             throw new RuntimeException("只有审核通过的记录才能入库");
         }
-        if (status.getStorageStatus() == 1){
-            throw new RuntimeException("该资产已入库，请勿重复入库");
+
+        if ("1".equals(status.getStorageStatus())) {
+            throw new RuntimeException("该资产已完全入库，请勿重复入库");
         }
 
-        int result = assetPurchaseMapper.updateStorageStatus(assetPurchaseId);
-        return result;
+        // 详细表单新增
+        AssetDetail assetDetail = new AssetDetail();
+        AssetPurchase assetPurchase = assetPurchaseMapper.selectById(storageInfo.getAssetPurchaseId());
+        assetDetail.setAssetName(assetPurchase.getAssetName());
+        assetDetail.setPurchasePrice(storageInfo.getPurchasePrice());
+        assetDetail.setUnit(assetPurchase.getMeasuringUnit());
+        assetDetail.setPurchaseDate(storageInfo.getPurchaseDate());
+        assetDetail.setAssetPurchaseId(assetPurchase.getAssetPurchaseId());
+        assetDetailMapper.insert(assetDetail);
 
+        return assetPurchaseMapper.updateStorageStatus(storageInfo);
     }
 
+    @Override
+    public int submitAsset(Long assetPurchaseId) {
+        if (assetPurchaseId == null) {
+            throw new RuntimeException("采购ID不能为空");
+        }
+
+        // 检查是否已提交
+        AssetPurchase record = assetPurchaseMapper.selectById(assetPurchaseId);
+        if ("1".equals(record.getSubmitStatus())) {
+            throw new RuntimeException("该资产已提交，请勿重复操作");
+        }
+
+        return assetPurchaseMapper.updateSubmitStatus(assetPurchaseId, "1");
+    }
+
+    @Override
+    public int auditAsset(Long assetPurchaseId) {
+        if (assetPurchaseId == null) {
+            throw new RuntimeException("采购ID不能为空");
+        }
+
+        // 检查是否已提交
+        AssetPurchase record = assetPurchaseMapper.selectById(assetPurchaseId);
+        if (!"1".equals(record.getSubmitStatus())) {
+            throw new RuntimeException("资产未提交，无法审核");
+        }
+
+        // 检查是否已审核
+        if ("1".equals(record.getAuditStatus())) {
+            throw new RuntimeException("该资产已审核，请勿重复操作");
+        }
+
+        return assetPurchaseMapper.updateAuditStatus(assetPurchaseId, "1");
+    }
 
 
 }

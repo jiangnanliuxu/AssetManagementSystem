@@ -3,10 +3,7 @@ package com.mashang.asset.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.mashang.asset.domain.entity.AssetPurchase;
-import com.mashang.asset.domain.parameter.AssetPurchaseListParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseAddParameter;
-import com.mashang.asset.domain.parameter.AssetPurchaseSupplierListParameter;
-import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
+import com.mashang.asset.domain.parameter.*;
 import com.mashang.asset.domain.query.PurchaseStatus;
 import io.lettuce.core.dynamic.annotation.Param;
 import org.apache.ibatis.annotations.Select;
@@ -39,10 +36,16 @@ public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
     //检查采购项状态
     List<AssetPurchase> selectSubmitStatus(List<Long> assetPurchaseId);
 
-    //更新入库操作
-    int updateStorageStatus(@Param("assetPurchaseId")Long assetPurchaseId);
+    // 更新入库信息
+    int updateStorageStatus(AssetStorageInfo assetStorageInfo);
     //入库查询id
-    PurchaseStatus selectStatusById(Long assetPurchaseId);
+    AssetStorageInfo selectStatusById(Long assetPurchaseId);
+
+    int updateSubmitStatus(@Param("assetPurchaseId") Long assetPurchaseId,
+                           @Param("submitStatus") String submitStatus);
+
+    int updateAuditStatus(@Param("assetPurchaseId") Long assetPurchaseId,
+                          @Param("auditStatus") String auditStatus);
 }
 
 

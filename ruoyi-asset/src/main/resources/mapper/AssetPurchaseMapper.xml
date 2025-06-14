@@ -173,28 +173,70 @@
     </select>
 
     <!-- 5.2.4 更新入库状态 -->
-    <update id="updateStorageStatus" parameterType="long">
+    <update id="updateStorageStatus" parameterType="AssetStorageInfo">
         UPDATE asset_purchase
-        SET storage_status = 1
-        WHERE asset_purchase_id = #{id}
-        AND audit_status = 1
-        AND storage_status = 0
-        AND del_flag = '0'  <!-- 添加逻辑删除条件 -->
+        SET
+        storage_quantity = storage_quantity + #{storageQuantity},
+        storage_status = CASE
+        WHEN (storage_quantity + #{storageQuantity}) >= purchase_quantity THEN 1
+        ELSE COALESCE(storage_status, 0)  <!-- 处理空值情况 -->
+        END,
+        purchase_price = #{purchasePrice},
+        purchase_date = #{purchaseDate},
+        warehouse_id = #{warehouseId},
+        update_time = NOW(),
+        update_by = #{updateBy}
+        WHERE asset_purchase_id = #{assetPurchaseId}
+        AND audit_status = '1' <!-- 只更新已审核的 -->
+        AND submit_status = '1' <!-- 只更新已提交的 -->
+        AND (storage_status = '0' OR storage_status IS NULL) <!-- 只处理未入库的 -->
+        AND (storage_status IS NULL OR storage_status != '1') <!-- 防止完全入库后再次更新 -->
+        AND (purchase_quantity - storage_quantity) >= #{storageQuantity} <!-- 确保数量足够 -->
+        AND del_flag = '0'
     </update>
 
-    <resultMap id="statusResultMap" type="PurchaseStatus">
-        <id property="assetPurchaseId" column="asset_purchase_id"/>
-        <result property="auditStatus" column="audit_status"/>
-        <result property="storageStatus" column="storage_status"/>
-    </resultMap>
+
 
     <!-- 查询状态信息 -->
-    <select id="selectStatusById" resultMap="statusResultMap">
+    <select id="selectStatusById" resultType="AssetStorageInfo">
         SELECT
             asset_purchase_id,
+            asset_name,
+            submit_status,
             audit_status,
-            storage_status
-        FROM asset_purchase
-        WHERE asset_purchase_id = #{id}
+            storage_status,
+            purchase_quantity,
+            purchase_price,
+            measuring_unit,
+            model,
+            specification,
+            storage_quantity,
+            purchase_date,
+            warehouse_id,
+            remark,
+            min_price,
+            max_price
+        FROM
+            asset_purchase
+        WHERE asset_purchase_id = #{assetPurchaseId}
     </select>
+
+    <!-- 更新提交状态 -->
+    <update id="updateSubmitStatus">
+    UPDATE asset_purchase
+    SET submit_status = #{status},
+        update_time = NOW(),
+        update_by = #{updateBy}
+    WHERE asset_purchase_id = #{assetPurchaseId}
+</update>
+
+    <!-- 更新审核状态 -->
+    <update id="updateAuditStatus">
+        UPDATE asset_purchase
+        SET audit_status = #{status},
+        update_time = NOW(),
+        update_by = #{updateBy}
+        WHERE asset_purchase_id = #{assetPurchaseId}
+        AND submit_status = '1' <!-- 只有已提交的才能审核 -->
+    </update>
 </mapper>
