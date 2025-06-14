@@ -41,11 +41,6 @@ public interface AssetPurchaseMapper extends BaseMapper<AssetPurchase> {
     //入库查询id
     AssetStorageInfo selectStatusById(Long assetPurchaseId);
 
-    int updateSubmitStatus(@Param("assetPurchaseId") Long assetPurchaseId,
-                           @Param("submitStatus") String submitStatus);
-
-    int updateAuditStatus(@Param("assetPurchaseId") Long assetPurchaseId,
-                          @Param("auditStatus") String auditStatus);
 }
 
 

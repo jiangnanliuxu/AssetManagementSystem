@@ -20,6 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.ruoyi.common.constant.Constants.*;
+
 @Service
 public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, AssetPurchase>
         implements IAssetPurchaseService {
@@ -91,10 +93,10 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
         List<AssetPurchase> purchases = assetPurchaseMapper.selectSubmitStatus(assetPurchaseIds);
         for (AssetPurchase assetPurchase : purchases){
-            if(assetPurchase.getSubmitStatus() == 1){
+            if(assetPurchase.getSubmitStatus() == SUBMIT_STATUS_YES){
                 throw new RuntimeException("采购项【"+ assetPurchase.getAssetName() + "】已提交，不能重复提交");
             }
-            if (assetPurchase.getAuditStatus() == 1 || assetPurchase.getStorageStatus() == 1){
+            if (assetPurchase.getAuditStatus() == AUDIT_STATUS_YES || assetPurchase.getStorageStatus() == STORAGE_STATUS_YES){
                 throw new RuntimeException("采购项【" + assetPurchase.getAssetName() + "】已审核或入库 不能提交");
             }
             if(assetPurchase.getOpinion() == 1){
@@ -121,15 +123,15 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
         AssetStorageInfo status = assetPurchaseMapper.selectStatusById(storageInfo.getAssetPurchaseId());
 
-        if (!"1".equals(status.getSubmitStatus())) {
+        if (!SUBMIT_STATUS_YES.equals(status.getSubmitStatus())) {
             throw new RuntimeException("资产未提交，无法入库");
         }
 
-        if (!"1".equals(status.getAuditStatus())) {
+        if (!AUDIT_STATUS_YES.equals(status.getAuditStatus())) {
             throw new RuntimeException("只有审核通过的记录才能入库");
         }
 
-        if ("1".equals(status.getStorageStatus())) {
+        if (STORAGE_STATUS_YES.equals(status.getStorageStatus())) {
             throw new RuntimeException("该资产已完全入库，请勿重复入库");
         }
 
@@ -145,41 +147,5 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
 
         return assetPurchaseMapper.updateStorageStatus(storageInfo);
     }
-
-    @Override
-    public int submitAsset(Long assetPurchaseId) {
-        if (assetPurchaseId == null) {
-            throw new RuntimeException("采购ID不能为空");
-        }
-
-        // 检查是否已提交
-        AssetPurchase record = assetPurchaseMapper.selectById(assetPurchaseId);
-        if ("1".equals(record.getSubmitStatus())) {
-            throw new RuntimeException("该资产已提交，请勿重复操作");
-        }
-
-        return assetPurchaseMapper.updateSubmitStatus(assetPurchaseId, "1");
-    }
-
-    @Override
-    public int auditAsset(Long assetPurchaseId) {
-        if (assetPurchaseId == null) {
-            throw new RuntimeException("采购ID不能为空");
-        }
-
-        // 检查是否已提交
-        AssetPurchase record = assetPurchaseMapper.selectById(assetPurchaseId);
-        if (!"1".equals(record.getSubmitStatus())) {
-            throw new RuntimeException("资产未提交，无法审核");
-        }
-
-        // 检查是否已审核
-        if ("1".equals(record.getAuditStatus())) {
-            throw new RuntimeException("该资产已审核，请勿重复操作");
-        }
-
-        return assetPurchaseMapper.updateAuditStatus(assetPurchaseId, "1");
-    }
-
 
 }

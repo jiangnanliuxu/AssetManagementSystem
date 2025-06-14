@@ -18,12 +18,9 @@ public interface IAssetPurchaseService extends IService<AssetPurchase> {
 
     //分页查询资产信息
     Page<AssetPurchaseListParameter> toPage(String assetName,Integer pageNum,Integer pageSize);
-    //提交审核信息
+    //提交，审核，入库状态信息查询
     int submitForReview(List<Long> assetPurchaseId);
     //资产入库信息
     int toStorage(AssetStorageInfo storageInfo);
-    //检验状态提交
-    int submitAsset(Long assetPurchaseId);
-    //检验状态审核
-    int auditAsset(Long assetPurchaseId);
+
 }

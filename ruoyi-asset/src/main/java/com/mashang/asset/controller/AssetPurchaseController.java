@@ -116,27 +116,6 @@ public class AssetPurchaseController extends BaseController {
         }
     }
 
-    @ApiOperation("提交资产")
-    @PostMapping("/submit/{assetPurchaseId}")
-    public R submitAsset(@PathVariable Long assetPurchaseId) {
-        try {
-            int result = assetPurchaseService.submitAsset(assetPurchaseId);
-            return result > 0 ? R.ok("提交成功") : R.fail("提交失败");
-        } catch (RuntimeException e) {
-            return R.fail(e.getMessage());
-        }
-    }
-
-    @ApiOperation("审核资产")
-    @PostMapping("/audit/{assetPurchaseId}")
-    public R auditAsset(@PathVariable Long assetPurchaseId) {
-        try {
-            int result = assetPurchaseService.auditAsset(assetPurchaseId);
-            return result > 0 ? R.ok("审核通过") : R.fail("审核失败");
-        } catch (RuntimeException e) {
-            return R.fail(e.getMessage());
-        }
-    }
     //mybatisPlus实现删除资产采购
     @ApiOperation("删除资产采购记录")
     @DeleteMapping("/delete/{assetPurchaseId}")

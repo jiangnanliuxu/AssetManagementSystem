@@ -221,22 +221,4 @@
         WHERE asset_purchase_id = #{assetPurchaseId}
     </select>
 
-    <!-- 更新提交状态 -->
-    <update id="updateSubmitStatus">
-    UPDATE asset_purchase
-    SET submit_status = #{status},
-        update_time = NOW(),
-        update_by = #{updateBy}
-    WHERE asset_purchase_id = #{assetPurchaseId}
-</update>
-
-    <!-- 更新审核状态 -->
-    <update id="updateAuditStatus">
-        UPDATE asset_purchase
-        SET audit_status = #{status},
-        update_time = NOW(),
-        update_by = #{updateBy}
-        WHERE asset_purchase_id = #{assetPurchaseId}
-        AND submit_status = '1' <!-- 只有已提交的才能审核 -->
-    </update>
 </mapper>
