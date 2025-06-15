@@ -1,8 +1,11 @@
 package com.mashang.asset.mapping;
 
 import com.mashang.asset.domain.entity.AssetSupplier;
+import com.mashang.asset.domain.entity.AssetWarehouse;
 import com.mashang.asset.domain.parameter.AssetSupplierAddParameter;
 import com.mashang.asset.domain.parameter.AssetSupplierUpdateParameter;
+import com.mashang.asset.domain.query.AssetSupplierNameQuery;
+import com.mashang.asset.domain.query.AssetWarehouseNameQuety;
 import com.mashang.asset.domain.vo.AssetSupplierDetailVo;
 import com.mashang.asset.domain.vo.AssetSupplierLIstVo;
 import org.mapstruct.Mapper;
@@ -25,5 +28,8 @@ public interface AssetSupplierMapping {
 
     //查询列表转为前端需要参数  供应商列表查找
     List<AssetSupplierLIstVo> toAssetSupplierLIstVo(List<AssetSupplier> parameter);
+
+    // 供应商实体转名称（在AssetCategoryController里使用）
+    List<AssetSupplierNameQuery> toNames(List<AssetSupplier>  assetWarehouses);
 
 }

@@ -18,5 +18,7 @@ public class AssetUnitCreateParameter {
     private String remark;
     @ApiModelProperty("资产单位状态")
     private String status;
+    @ApiModelProperty("资产单位编码")
+    private String unitCode;
 
 }

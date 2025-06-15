@@ -44,6 +44,7 @@ public class AssetAuditController extends BaseController {
         return toResult(assetAuditService.auditPurchase(assetAuditCreateParameter));
     }
 
+
     @ApiOperation("资产审核信息")
     @GetMapping("/list")
     public TableDataInfo<AssetAuditListVo> list(@Validated PageQuery pageQuery, String assetName){

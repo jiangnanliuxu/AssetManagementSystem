@@ -17,7 +17,5 @@ public class AssetAuditCreateParameter {
     private Long opinion;
     @ApiModelProperty("审核状态（0表示未审核，1表示已审核）")
     private Long auditStatus;
-    @ApiModelProperty("入库状态（0-未入库，1-已入库）")
-    private Long storageStatus;
 
 }

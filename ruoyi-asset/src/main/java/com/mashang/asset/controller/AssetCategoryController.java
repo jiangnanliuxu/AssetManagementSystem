@@ -16,12 +16,10 @@ import com.mashang.asset.domain.parameter.AssetWarehouseUnitListParameter;
 import com.mashang.asset.domain.vo.AssetCategoryListVo;
 import com.mashang.asset.mapper.AssetCategoryMapper;
 import com.mashang.asset.mapping.AssetCategoryMapping;
+import com.mashang.asset.mapping.AssetSupplierMapping;
 import com.mashang.asset.mapping.AssetUnitMapping;
 import com.mashang.asset.mapping.AssetWarehouseMapping;
-import com.mashang.asset.service.IAssetCategoryService;
-import com.mashang.asset.service.IAssetPurchaseService;
-import com.mashang.asset.service.IAssetUnitService;
-import com.mashang.asset.service.IAssetWarehouseService;
+import com.mashang.asset.service.*;
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.core.domain.R;
@@ -56,9 +54,31 @@ public class AssetCategoryController extends BaseController {
     @Autowired
     private IAssetPurchaseService assetPurchaseService;
 
+    @Autowired
+    private IAssetSupplierService assetSupplierService;
+
     @ApiOperation("资产品类添加")
     @PostMapping("/add")
     public R addCategory(@RequestBody @Validated AssetCategoryAddParameter  assetCategoryAddParameter){
+        // 校验categoryName是否为空
+        if (StringUtils.isBlank(assetCategoryAddParameter.getCategoryName())) {
+            throw new IllegalArgumentException("资产品类名称不能为空，请重新尝试!");
+        }
+        // 校验unitId不能为null或0
+        if (assetCategoryAddParameter.getUnitId() == null ||
+                assetCategoryAddParameter.getUnitId() == 0L) {
+            throw new IllegalArgumentException("添加品类单位异常，请重新尝试");
+        }
+        // 校验supplierId不能为null或0
+        if (assetCategoryAddParameter.getSupplierId() == null ||
+                assetCategoryAddParameter.getSupplierId() == 0L) {
+            throw new IllegalArgumentException("添加品类的供应商异常，请重新尝试");
+        }
+        // 校验warehouseId不能为null或0
+        if (assetCategoryAddParameter.getWarehouseId() == null ||
+                assetCategoryAddParameter.getWarehouseId() == 0L) {
+            throw new IllegalArgumentException("添加品类的默认仓库异常，请重新尝试");
+        }
         // 校验status是否为0和1
         if (!assetCategoryAddParameter.getStatus().equals("0")
                 && !assetCategoryAddParameter.getStatus().equals("1")){
@@ -85,6 +105,21 @@ public class AssetCategoryController extends BaseController {
     @ApiOperation("资产品类编辑")
     @PutMapping
     public R updateCategory(@RequestBody @Validated AssetCategoryUpdateParameter assetCategoryUpdateParameter){
+        // 校验unitId不能为null或0
+        if (assetCategoryUpdateParameter.getUnitId() == null ||
+                assetCategoryUpdateParameter.getUnitId() == 0L) {
+            throw new IllegalArgumentException("修改品类单位异常，请重新尝试");
+        }
+        // 校验supplierId不能为null或0
+        if (assetCategoryUpdateParameter.getSupplierId() == null ||
+                assetCategoryUpdateParameter.getSupplierId() == 0L) {
+            throw new IllegalArgumentException("修改品类的供应商异常，请重新尝试");
+        }
+        // 校验warehouseId不能为null或0
+        if (assetCategoryUpdateParameter.getWarehouseId() == null ||
+                assetCategoryUpdateParameter.getWarehouseId() == 0L) {
+            throw new IllegalArgumentException("修改品类的默认仓库异常，请重新尝试");
+        }
         if (!assetCategoryUpdateParameter.getStatus().equals("0")
                 && !assetCategoryUpdateParameter.getStatus().equals("1")){
             throw new IllegalArgumentException("修改异常，状态只能选择（0-正常,1-停用）");
@@ -127,20 +162,18 @@ public class AssetCategoryController extends BaseController {
         return R.ok(AssetWarehouseMapping.INSTANCE.toNames(assetWarehouseService.list()));
     }
 
-    @ApiOperation("获取仓库名称列表")
-    @GetMapping("/pageWarehouseName")
-    public List<AssetWarehouseUnitListParameter> getWarehouseName(@ApiParam(value = "仓库名称",allowMultiple = true)
-                                                                  @RequestParam List<String> warehouseName) {
-
-        return assetPurchaseService.pageWarehouseName(warehouseName);
+    @ApiOperation("获取供应商名称")
+    @GetMapping("/snames")
+    public R selectSupplierName(){
+        return R.ok(AssetSupplierMapping.INSTANCE.toNames(assetSupplierService.list()));
     }
 
-    @ApiOperation("获取计量单位名称列表")
-    @GetMapping("/pageUnitName")
-    public List<AssetWarehouseUnitListParameter> getUnitName(@ApiParam(value = "计量单位名称", allowMultiple = true)
-                                                             @RequestParam List<String> unitName) {
-
-        return assetPurchaseService.pageUnitName(unitName);
-    }
+//    @ApiOperation("获取计量单位名称列表")
+//    @GetMapping("/pageUnitName")
+//    public List<AssetWarehouseUnitListParameter> getUnitName(@ApiParam(value = "计量单位名称", allowMultiple = true)
+//                                                             @RequestParam List<String> unitName) {
+//
+//        return assetPurchaseService.pageUnitName(unitName);
+//    }
 
 }

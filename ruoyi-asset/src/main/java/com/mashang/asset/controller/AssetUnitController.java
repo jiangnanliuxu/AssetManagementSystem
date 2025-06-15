@@ -58,6 +58,13 @@ public class AssetUnitController extends BaseController {
                 && !assetUnitCreateParameter.getStatus().equals("1")){
             throw new IllegalArgumentException("添加异常，状态只能选择（0-正常,1-停用）");
         }
+        // 检查单位名称是否已存在
+        boolean exists = assetUnitService.lambdaQuery()
+                .eq(AssetUnit::getUnitName, assetUnitCreateParameter.getUnitName())
+                .exists();
+        if (exists) {
+            throw new IllegalArgumentException("单位已存在或异常，请重新尝试");
+        }
         return toResult(assetUnitService.save(AssetUnitMapping.INSTANCE.toCreate(assetUnitCreateParameter)));
     }
 
