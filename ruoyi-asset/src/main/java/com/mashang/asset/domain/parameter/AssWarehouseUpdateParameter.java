@@ -20,8 +20,14 @@ public class AssWarehouseUpdateParameter {
     @ApiModelProperty(value = "仓库名称" , required = true)
     @NotBlank(message = "仓库名称不能为空")
     private String warehouseName;
-    @ApiModelProperty("仓库地址")
+    @NotNull(message = "仓库地址不能为空")
     private String address;
+    @ApiModelProperty("仓库地址ID")
+    @NotNull(message = "仓库地址ID不能为空")
+    private Long addressId;
+    @ApiModelProperty("仓库地址详情")
+    @NotNull(message = "仓库地址详情不能为空")
+    private String addressDtl;
     @ApiModelProperty("管理员id")
     private Long managerId;
     @ApiModelProperty("状态（1-正常，0-异常）")

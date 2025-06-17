@@ -16,10 +16,10 @@ public interface IAssetPurchaseService extends IService<AssetPurchase> {
     List<AssetPurchaseSupplierListParameter>  page(List<String> supplierName);
 
     //查询仓库名称列表
-    List<AssetWarehouseUnitListParameter> pageWarehouseName(List<String> warehouseName);
+    List<AssetWarehouseListParameter> pageWarehouseName(List<String> warehouseName);
 
     //查询计量单位名称列表
-    List<AssetWarehouseUnitListParameter> pageUnitName(List<String> unitName);
+    List<AssetUnitListParameter> pageUnitName(List<String> unitName);
 
     //分页查询资产信息
     Page<AssetPurchaseListParameter> toPage(String assetName,Integer pageNum,Integer pageSize);

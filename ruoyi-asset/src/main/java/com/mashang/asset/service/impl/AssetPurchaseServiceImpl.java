@@ -58,12 +58,12 @@ public class AssetPurchaseServiceImpl extends ServiceImpl<AssetPurchaseMapper, A
     }
 
     @Override
-    public List<AssetWarehouseUnitListParameter> pageWarehouseName(List<String> warehouseName) {
+    public List<AssetWarehouseListParameter> pageWarehouseName(List<String> warehouseName) {
         return assetPurchaseMapper.pageWarehouseName(warehouseName);
     }
 
     @Override
-    public List<AssetWarehouseUnitListParameter> pageUnitName(List<String> unitName) {
+    public List<AssetUnitListParameter> pageUnitName(List<String> unitName) {
         return assetPurchaseMapper.pageUnitName(unitName);
     }
 
