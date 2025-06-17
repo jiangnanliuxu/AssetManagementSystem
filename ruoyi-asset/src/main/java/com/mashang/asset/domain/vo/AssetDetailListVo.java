@@ -27,7 +27,7 @@ public class AssetDetailListVo {
   @ApiModelProperty("资产状态（1-正常，0-异常")
   private Long assetStatus;
   @ApiModelProperty("领用人")
-  private String userId;
+  private Long userId;
   @ApiModelProperty("资产采购ID")
   private Long assetPurchaseId;
 }
