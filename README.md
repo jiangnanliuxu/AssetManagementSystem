@@ -1,101 +1,145 @@
-<<<<<<< HEAD
+# AssetManagementSystem
+
+基于 RuoYi 3.8.8 的资产管理系统后端服务，使用 Spring Boot、Spring Security、MyBatis Plus、MySQL、Redis 和 Swagger 构建。项目在 RuoYi 基础能力上扩展了资产采购、资产审核、资产入库、资产台账、资产维修、仓库、供应商、资产品类和计量单位等业务模块。
+
+## 功能模块
+
+- 系统管理：用户、角色、菜单、部门、岗位、字典、参数和通知公告。
+- 权限认证：登录认证、验证码、Token 鉴权和接口权限控制。
+- 系统监控：在线用户、登录日志、操作日志、缓存监控和服务监控。
+- 定时任务：Quartz 任务管理和执行日志。
+- 代码生成：基于数据库表结构生成基础 CRUD 代码。
+- 资产管理：资产品类、供应商、计量单位、仓库、资产采购、采购审核、资产入库、资产明细和资产维修。
+- 数据导出：基于 Excel 工具导出资产相关业务数据。
+
+## 技术栈
+
+- JDK 1.8
+- Spring Boot 2.5.15
+- Spring Security 5.7.12
+- MyBatis Plus
+- MySQL 5.7+ / 8.x
+- Redis
+- Druid
+- Swagger 3
+- Quartz
+- Apache POI
+- Maven
+
+## 项目结构
+
+```text
+.
+├── ruoyi-admin       # 启动模块和 Web 接口入口
+├── ruoyi-common      # 通用工具、注解、异常、常量
+├── ruoyi-framework   # 框架配置、安全认证、拦截器
+├── ruoyi-system      # 系统管理模块
+├── ruoyi-quartz      # 定时任务模块
+├── ruoyi-generator   # 代码生成模块
+├── ruoyi-asset       # 资产管理业务模块
+├── sql               # 初始化 SQL 脚本
+├── doc               # 项目文档
+├── bin               # Windows 辅助脚本
+├── pom.xml           # Maven 父工程
+├── ry.sh             # Linux/macOS 启动脚本
+└── ry.bat            # Windows 启动脚本
+```
+
+## 环境准备
+
+1. 安装 JDK 1.8，并配置 `JAVA_HOME`。
+2. 安装 Maven 3.6+。
+3. 准备 MySQL 数据库，创建项目数据库。
+4. 准备 Redis 服务。
+5. 导入数据库脚本：
+
+```sql
+source sql/ry_20240629.sql;
+source sql/quartz.sql;
+```
+
+## 配置说明
+
+主要配置文件位于 `ruoyi-admin/src/main/resources`：
+
+- `application.yml`：服务端口、文件上传、Redis、Token、日志等基础配置。
+- `application-druid.yml`：MySQL 数据源和 Druid 连接池配置。
+
+当前服务端口配置为：
+
+```yaml
+server:
+  port: 11267
+```
+
+部署前请按实际环境修改数据库地址、账号、密码和 Redis 配置。
+
+## 启动方式
+
+在项目根目录执行：
+
+```bash
+mvn clean package -DskipTests
+```
+
+启动后端服务：
+
+```bash
+java -jar ruoyi-admin/target/ruoyi-admin.jar
+```
+
+开发环境也可以直接运行：
+
+```bash
+mvn spring-boot:run -pl ruoyi-admin -am
+```
+
+服务启动后默认访问地址：
+
+```text
+http://localhost:11267
+```
+
+Swagger 接口文档地址：
+
+```text
+http://localhost:11267/swagger-ui/index.html
+```
+
+## 常用命令
+
+```bash
+# 编译全部模块
+mvn clean compile
+
+# 打包全部模块
+mvn clean package -DskipTests
+
+# 仅启动 ruoyi-admin
+mvn spring-boot:run -pl ruoyi-admin -am
+```
+
+## 资产模块说明
+
+资产业务代码集中在 `ruoyi-asset` 模块，包名为 `com.mashang.asset`。主要接口包括：
+
+- `AssetCategoryController`：资产品类管理。
+- `AssetSupplierController`：供应商管理。
+- `AssetUnitController`：计量单位管理。
+- `AssetWarehouseController`：仓库管理。
+- `AssetPurchaseController`：资产采购、提交审核、资产入库。
+- `AssetAuditController`：资产审核。
+- `AssetDetailController`：资产明细和维修发起。
+- `AssetRepairController`：资产维修管理。
+- `AssetAreaController`：省市区数据查询。
+
 ## 注意事项
-1.1 配置修改
-修改【ruoyi-admin】模块中的`application-druid.yml`与`application.yml`标有TODO的数据库与项目端口号配置
 
-1.2 开发中注意
-若需要修改文件上传大小，请看`application.yml`中servlet配置项的TODO注释
-=======
-# ms_stu_pro267_server
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin http://mashang.eicp.vip:8182/student_projects/ms_stu_pro267_server.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](http://mashang.eicp.vip:8182/student_projects/ms_stu_pro267_server/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Automatically merge when pipeline succeeds](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+- `target/`、日志文件、IDE 配置和系统临时文件不应提交到仓库。
+- `uploadPath/` 用于运行期文件上传和导出，生产环境建议改为服务器持久化目录。
+- 数据库和 Redis 连接信息请在部署前替换为当前环境配置。
+- 如需修改文件上传大小，请同时检查 `application.yml` 和 `ruoyi-common/src/main/java/com/ruoyi/common/utils/file/FileUploadUtils.java` 中的限制。
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
->>>>>>> 1d39be864ddb2a06be745312e1d74a23c121c11b
+本项目基于 RuoYi 扩展开发，保留原项目许可证信息，详见 `LICENSE`。
